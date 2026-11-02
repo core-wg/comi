@@ -2180,6 +2180,13 @@ under SNMP.
 {{{Koen Zandberg}}}'s implementation input motivated massively simplifying
 (and fixing) the URI construction for GET/PUT/POST requests.
 
+{{{Vojtěch Vilímek}}} reviewed the document in depth in 2026. He contributed
+the CoAP diagnostic notation of the examples, the complete Media-Type table
+and the event stream messages without notifications, and raised many of the
+issues addressed in that period, among them the consistent use of SIDs in
+the examples, error handling in event streams, the empty RPC output, and
+data node discovery.
+
 The specification has further benefited from comments (alphabetical order) by
 {{{Rodney Cummings}}},
 {{{Dee Denteneer}}},
@@ -2192,6 +2199,5 @@ The specification has further benefited from comments (alphabetical order) by
 {{{Zach Shelby}}},
 {{{Hannes Tschofenig}}},
 {{{Michael Verschoor}}},
-{{{Vojtech Vilimek}}},
 and
 {{{Thomas Watteyne}}}.
