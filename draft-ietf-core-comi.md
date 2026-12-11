@@ -409,8 +409,6 @@ The different Media-Type usages are summarized in the table below:
 | PUT response    | datastore    | N/A                                   |
 | DELETE request  | datastore    | N/A                                   |
 | DELETE response | datastore    | N/A                                   |
-| GET request     | YANG library | N/A                                   |
-| GET response    | YANG library | application/yang-data+cbor; id=sid    |
 | GET request     | event stream | N/A                                   |
 | GET response    | event stream | application/yang-instances+cbor-seq   |
 | FETCH request   | event stream | application/yang-identifiers+cbor-seq |
@@ -478,7 +476,6 @@ The description of the CORECONF management interface is shown in the table below
 | CoAP resource                | Example path  | rt          |
 | Datastore resource           | /c            | core.c.ds   |
 | Default event stream resource | /s            | core.c.es   |
-| YANG library resource (optional) | /l         | core.c.yl   |
 {: #tbl-resources align="left" title="Resources, example paths, and resource types (rt)"}
 
 The path values in the table are example ones. On discovery, the server makes
@@ -490,7 +487,7 @@ The methods used by CORECONF are:
 | FETCH     | Retrieve specific data nodes within a datastore resource or event stream resource |
 | iPATCH    | Idempotently create, replace, and delete data node(s) within a datastore resource |
 | POST      | Invoke an RPC or action                                                           |
-| GET       | Retrieve the datastore resource, event stream resource, or YANG library resource  |
+| GET       | Retrieve the datastore resource or event stream resource                          |
 | PUT       | Create or replace a datastore resource                                            |
 | DELETE    | Delete a datastore resource                                                       |
 {: #tbl-methods align="left" title="CoAP Methods in CORECONF"}
@@ -1215,9 +1212,10 @@ indefinite-length encoded array.)
 Two application discovery mechanisms are supported by CORECONF, and they answer
 different questions.
 CoRE resource discovery {{RFC6690}} locates the CORECONF resources: the
-datastore, the event streams and, if implemented, the YANG library resource.
-The YANG library data model {{I-D.ietf-core-yang-library}} describes which
-modules, and therefore which data nodes, the server implements.
+datastore and the event streams.
+The YANG library data model {{I-D.ietf-core-yang-library}}, read from the
+datastore, describes which modules, and therefore which data nodes, the server
+implements.
 
 ## YANG library {#yang-library}
 
@@ -1227,33 +1225,28 @@ From this information, CORECONF clients can infer the list of data nodes support
 and the interaction model to be used to access them. This module also contains
 the list of datastores implemented.
 
-As described in {{RFC6690}}, the location of the YANG library can be found by
-sending a GET request to
-"/.well-known/core" including a resource type (RT) parameter with the value
-"core.c.yl". If the server implements the YANG library resource, the return
-payload contains a link to it. Its path is chosen by the server, and a client
-does not derive a SID or anything else from it.
-A GET request to that resource returns the YANG library data in
-application/yang-data+cbor; id=sid.
+The YANG library is not a separate CoAP resource. When a server implements
+{{I-D.ietf-core-yang-library}}, its data is part of the datastore, and a client
+retrieves it like any other data node: with a FETCH request
+({{fetch}}) to the datastore resource for the SID of the 'yang-library'
+container, as assigned in the .sid file of that module.
+A server that does not implement the YANG library returns the CBOR undefined
+value for that SID.
 
-The following example assumes that the server uses /l as the YANG library
-resource path, and that the SID of the YANG library is 2351.
+The following example assumes that the server uses /c as the datastore
+resource path, and that the SID of the 'yang-library' container is 2351.
 
 ~~~~ coap
-GET /.well-known/core?rt=core.c.yl
+FETCH /c
+Content-Format: TBD2 (application/yang-identifiers+cbor-seq)
+
+2351             / yang-library (SID 2351) /
 
 2.05 Content
-Content-Format: 40 (application/link-format)
-
-</l>;rt="core.c.yl"
-
-GET /l
-
-2.05 Content
-Content-Format: 140 (application/yang-data+cbor; id=sid)
+Content-Format: TBD3 (application/yang-instances+cbor-seq)
 
 {
-  2351 : {          / yang-library (SID 2351) /
+  2351 : {       / yang-library (SID 2351) /
     / ... /
   }
 }
@@ -1261,9 +1254,7 @@ Content-Format: 140 (application/yang-data+cbor; id=sid)
 
 ## Resource Discovery
 
-As some CoAP interfaces and services might not support the YANG library
-interface and still be interested to discover resources that are available,
-implementations MAY choose to support discovery of all available
+Implementations MAY choose to support discovery of all available CORECONF
 resources using "/.well-known/core" as defined by {{RFC6690}}.
 
 ### Datastore Resource Discovery {#datastore-discovery}
@@ -1333,11 +1324,11 @@ Errors returned by a CORECONF server can be broken into two categories, those as
 
 The following list of common CoAP errors should be implemented by CORECONF servers. This list is not exhaustive, other errors defined by CoAP and associated RFCs may be applicable.
 
-* Error 4.01 (Unauthorized) is returned by the CORECONF server when the CORECONF client is not authorized to perform the requested action on the targeted resource (i.e., datastore, event stream or YANG library resource), or on a data node, RPC or action within the datastore.
+* Error 4.01 (Unauthorized) is returned by the CORECONF server when the CORECONF client is not authorized to perform the requested action on the targeted resource (i.e., datastore or event stream), or on a data node, RPC or action within the datastore.
 
 * Error 4.02 (Bad Option) is returned by the CORECONF server when one or more CoAP options are unknown or malformed.
 
-* Error 4.04 (Not Found) is returned by the CORECONF server when the CORECONF client is requesting a non-instantiated resource (i.e., datastore, event stream or YANG library resource).
+* Error 4.04 (Not Found) is returned by the CORECONF server when the CORECONF client is requesting a non-instantiated resource (i.e., datastore or event stream).
 
 * Error 4.05 (Method Not Allowed) is returned by the CORECONF server when the CORECONF client is requesting a method not supported on the targeted resource. (e.g., PUT on an event stream resource).
 
@@ -1476,7 +1467,6 @@ This document adds the following resource type to the "Resource Type (rt=) Link 
 
 | Value       | Description         | Reference |
 | core.c.ds   | YANG datastore      | RFC XXXX  |
-| core.c.yl   | YANG module library | RFC XXXX  |
 | core.c.es   | YANG event stream   | RFC XXXX  |
 {: #tbl-rt align="left" title="Resource Types"}
 
@@ -2108,7 +2098,7 @@ ietf-system:
 The YANG library, as assumed in {{yang-library}}:
 
 | Node                   | SID  | Used in                                |
-| YANG library           | 2351 | {{yang-library}}                       |
+| yang-library           | 2351 | {{yang-library}}                       |
 {: #tbl-sid-library}
 
 ietf-coreconf, defined in {{ietf-coreconf-sid}}:
