@@ -314,8 +314,8 @@ to significantly reduce the size of identifiers used in CORECONF, numeric
 
 Instance-identifiers are used to uniquely identify data node instances within a datastore. This YANG built-in type is defined in {{Section 9.13 of RFC7950}}. An instance-identifier is composed of the data node identifier (i.e., a SID) and, for data nodes within list(s), the keys used to index within these list(s).
 
-In CORECONF, instance-identifiers are carried in the payload of FETCH
-and PATCH requests.
+In CORECONF, instance-identifiers are carried in the payload of FETCH,
+iPATCH and POST requests.
 They are encoded in CBOR
 based on the rules defined in {{Section 6.13.1 of -yang-cbor}}.
 
@@ -425,10 +425,12 @@ carry a payload.
 
 A CORECONF client MUST include a Content-Format Option in every request that
 carries a payload, indicating the Media-Type given in {{tbl-mt-uses}}.
-A CORECONF server MUST NOT infer the format of a request payload from its
-content ({{Section 5.5.1 of RFC7252}}); it answers a request that carries a
-payload without a Content-Format Option, or with a Content-Format other than
-the one given in {{tbl-mt-uses}}, with 4.15 (Unsupported Content-Format).
+{{Section 5.5.1 of RFC7252}} lets a recipient infer a missing Content-Format
+from the application context or from the payload; a CORECONF server does
+neither. It MUST respond with 4.15 (Unsupported Content-Format) to a request
+that carries a payload without a Content-Format Option, or with a
+Content-Format other than the one given in {{tbl-mt-uses}} for that method and
+resource.
 
 ## Unified datastore {#unified-datastore}
 
@@ -488,7 +490,7 @@ The methods used by CORECONF are:
 | FETCH     | Retrieve specific data nodes within a datastore resource or event stream resource |
 | iPATCH    | Idempotently create, replace, and delete data node(s) within a datastore resource |
 | POST      | Invoke an RPC or action                                                           |
-| GET       | Retrieve the datastore resource or event stream resource                          |
+| GET       | Retrieve the datastore resource, event stream resource, or YANG library resource  |
 | PUT       | Create or replace a datastore resource                                            |
 | DELETE    | Delete a datastore resource                                                       |
 {: #tbl-methods align="left" title="CoAP Methods in CORECONF"}
@@ -731,6 +733,8 @@ A data node instance is deleted using an iPATCH with an undefined value, as seen
 
 The methods GET, PUT, and DELETE can be used to request, create or replace,
 and delete a whole datastore respectively.
+A PUT that creates the datastore is answered with 2.01 (Created), and one that
+replaces it with 2.04 (Changed) ({{Section 5.8.3 of RFC7252}}).
 
 
 ~~~~ coap
@@ -1224,8 +1228,9 @@ the list of datastores implemented.
 As described in {{RFC6690}}, the location of the YANG library can be found by
 sending a GET request to
 "/.well-known/core" including a resource type (RT) parameter with the value
-"core.c.yl". Upon success, the return payload contains a link to the YANG
-library resource. Its path is chosen by the server; a SID is not encoded in it.
+"core.c.yl". If the server implements the YANG library resource, the return
+payload contains a link to it. Its path is chosen by the server, and a client
+does not derive a SID or anything else from it.
 A GET request to that resource returns the YANG library data in
 application/yang-data+cbor; id=sid.
 
@@ -1326,11 +1331,11 @@ Errors returned by a CORECONF server can be broken into two categories, those as
 
 The following list of common CoAP errors should be implemented by CORECONF servers. This list is not exhaustive, other errors defined by CoAP and associated RFCs may be applicable.
 
-* Error 4.01 (Unauthorized) is returned by the CORECONF server when the CORECONF client is not authorized to perform the requested action on the targeted resource (i.e., data node, datastore, rpc, action or event stream).
+* Error 4.01 (Unauthorized) is returned by the CORECONF server when the CORECONF client is not authorized to perform the requested action on the targeted resource (i.e., datastore, event stream or YANG library resource), or on a data node, RPC or action within the datastore.
 
 * Error 4.02 (Bad Option) is returned by the CORECONF server when one or more CoAP options are unknown or malformed.
 
-* Error 4.04 (Not Found) is returned by the CORECONF server when the CORECONF client is requesting a non-instantiated resource (i.e., data node, datastore, rpc, action or event stream).
+* Error 4.04 (Not Found) is returned by the CORECONF server when the CORECONF client is requesting a non-instantiated resource (i.e., datastore, event stream or YANG library resource).
 
 * Error 4.05 (Method Not Allowed) is returned by the CORECONF server when the CORECONF client is requesting a method not supported on the targeted resource. (e.g., PUT on an event stream resource).
 
@@ -1338,7 +1343,7 @@ The following list of common CoAP errors should be implemented by CORECONF serve
 
 * Error 4.13 (Request Entity Too Large) may be returned by the CORECONF server during a block transfer request, see {{RFC7959}} for more details.
 
-* Error 4.15 (Unsupported Content-Format) is returned by the CORECONF server when a request that carries a payload has no Content-Format Option, or when the Content-Format used in the request does not match those specified in {{media-type}}.
+* Error 4.15 (Unsupported Content-Format) is returned by the CORECONF server when a request that carries a payload has no Content-Format Option, or when the Content-Format used in the request does not match the one given for that method and resource in {{tbl-mt-uses}}.
 
 
 The CORECONF server MUST also enforce the different constraints associated with the YANG data models implemented. These constraints are described in {{Section 8 of RFC7950}}. These errors are reported using the CoAP error code 4.00 (Bad Request) and may have the following error container, defined as a YANG data structure {{RFC8791}}, as payload. The YANG definition and associated .sid file are available in {{ietf-coreconf-yang}} and {{ietf-coreconf-sid}}. The error container is encoded using the encoding rules of a YANG data template as defined in {{Section 5 of -yang-cbor}}.
@@ -1436,8 +1441,8 @@ is left to the deployment, and to the specifications that profile CORECONF
 for it.
 
 All the security considerations of {{RFC7252}}, {{RFC7959}}, {{RFC8132}} and
-{{RFC7641}} apply to this document as well. The use of NoSec ({{Section 9 of RFC7252}}), when OSCORE
-is not used, is NOT RECOMMENDED.
+{{RFC7641}} apply to this document as well. The use of NoSec ({{Section 9 of RFC7252}}), when the CoAP messages are not
+protected by OSCORE or by another security mechanism, is NOT RECOMMENDED.
 
 In addition, mechanisms for authentication and authorization may need to be
 selected if not provided with the CoAP security mode.
