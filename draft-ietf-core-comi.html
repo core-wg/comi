@@ -13,29 +13,29 @@
 <meta content="
        This document describes a network management interface for constrained devices
 and networks, called CoAP Management Interface (CORECONF). The Constrained Application
-Protocol (CoAP) is used to access datastore and data node resources specified
+Protocol (CoAP) is used to access a datastore and its data nodes specified
 in YANG, or SMIv2 converted to YANG. CORECONF uses the YANG to CBOR mapping and converts
 YANG identifier strings to numeric identifiers for payload size reduction.
 CORECONF extends the set of YANG based
 protocols, NETCONF and RESTCONF, with the capability to manage constrained devices
 and networks. 
     " name="description">
-<meta content="xml2rfc 3.34.1" name="generator">
+<meta content="xml2rfc 3.35.0" name="generator">
 <meta content="draft-ietf-core-comi-latest" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.34.1
-    Python 3.14.8
-    ConfigArgParse 1.8.0
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.13.4
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.9.2
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-ietf-core-comi.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1036,7 +1036,7 @@ svg {
   & :is([stroke="white"], [stroke^="#fff"]) {
     stroke: var(--background-color);
   }
-  & :is([fill="black"], [fill^="#000"], :not([fill])) {
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
     fill: var(--text-color);
   }
   & :is([fill="white"], [fill^="#fff"]) {
@@ -1051,11 +1051,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">CORECONF</td>
-<td class="right">November 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Veillette, et al.</td>
-<td class="center">Expires 6 May 2027</td>
+<td class="center">Expires 14 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1068,12 +1068,12 @@ svg {
 <dd class="internet-draft">draft-ietf-core-comi-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-11-02" class="published">2 November 2026</time>
+<time datetime="2026-12-11" class="published">11 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-05-06">6 May 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-14">14 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1108,7 +1108,7 @@ svg {
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
 <p id="section-abstract-1">This document describes a network management interface for constrained devices
 and networks, called CoAP Management Interface (CORECONF). The Constrained Application
-Protocol (CoAP) is used to access datastore and data node resources specified
+Protocol (CoAP) is used to access a datastore and its data nodes specified
 in YANG, or SMIv2 converted to YANG. CORECONF uses the YANG to CBOR mapping and converts
 YANG identifier strings to numeric identifiers for payload size reduction.
 CORECONF extends the set of YANG based
@@ -1150,7 +1150,7 @@ and networks.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 6 May 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 14 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1302,10 +1302,7 @@ and networks.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
                     <p id="section-toc.1-1.5.2.2.2.1.1"><a href="#section-5.2.1" class="auto internal xref">5.2.1</a>.  <a href="#name-datastore-resource-discover" class="internal xref">Datastore Resource Discovery</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.2.2.2">
-                    <p id="section-toc.1-1.5.2.2.2.2.1"><a href="#section-5.2.2" class="auto internal xref">5.2.2</a>.  <a href="#name-data-node-resource-discover" class="internal xref">Data node Resource Discovery</a></p>
-</li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.2.2.3">
-                    <p id="section-toc.1-1.5.2.2.2.3.1"><a href="#section-5.2.3" class="auto internal xref">5.2.3</a>.  <a href="#name-event-stream-resource-disco" class="internal xref">Event stream Resource Discovery</a></p>
+                    <p id="section-toc.1-1.5.2.2.2.2.1"><a href="#section-5.2.2" class="auto internal xref">5.2.2</a>.  <a href="#name-event-stream-resource-disco" class="internal xref">Event stream Resource Discovery</a></p>
 </li>
                 </ul>
 </li>
@@ -1358,22 +1355,19 @@ and networks.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
             <p id="section-toc.1-1.12.1"><a href="#appendix-C" class="auto internal xref">Appendix C</a>.  <a href="#name-sids-used-in-the-examples" class="internal xref">SIDs used in the examples</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13">
-            <p id="section-toc.1-1.13.1"><a href="#appendix-D" class="auto internal xref">Appendix D</a>.  <a href="#name-open-issues" class="internal xref">Open Issues</a></p>
+            <p id="section-toc.1-1.13.1"><a href="#appendix-D" class="auto internal xref"></a><a href="#name-list-of-figures" class="internal xref">List of Figures</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14">
-            <p id="section-toc.1-1.14.1"><a href="#appendix-E" class="auto internal xref"></a><a href="#name-list-of-figures" class="internal xref">List of Figures</a></p>
+            <p id="section-toc.1-1.14.1"><a href="#appendix-E" class="auto internal xref"></a><a href="#name-list-of-tables" class="internal xref">List of Tables</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15">
-            <p id="section-toc.1-1.15.1"><a href="#appendix-F" class="auto internal xref"></a><a href="#name-list-of-tables" class="internal xref">List of Tables</a></p>
+            <p id="section-toc.1-1.15.1"><a href="#appendix-F" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16">
-            <p id="section-toc.1-1.16.1"><a href="#appendix-G" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+            <p id="section-toc.1-1.16.1"><a href="#appendix-G" class="auto internal xref"></a><a href="#name-contributors" class="internal xref">Contributors</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.17">
-            <p id="section-toc.1-1.17.1"><a href="#appendix-H" class="auto internal xref"></a><a href="#name-contributors" class="internal xref">Contributors</a></p>
-</li>
-          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.18">
-            <p id="section-toc.1-1.18.1"><a href="#appendix-I" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
+            <p id="section-toc.1-1.17.1"><a href="#appendix-H" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
 </li>
         </ul>
 </nav>
@@ -1404,7 +1398,7 @@ They use a single round-trip to complete a single editing transaction, where
 NETCONF needs multiple round trips.<a href="#section-1-4" class="pilcrow">¶</a></p>
 <p id="section-1-5">To promote small messages, CORECONF uses a YANG to CBOR mapping
 <span>[<a href="#RFC9254" class="cite xref">RFC9254</a>]</span> and numeric identifiers <span>[<a href="#RFC9595" class="cite xref">RFC9595</a>]</span>
-to minimize CBOR payloads and URI length.<a href="#section-1-5" class="pilcrow">¶</a></p>
+to minimize CBOR payloads.<a href="#section-1-5" class="pilcrow">¶</a></p>
 <div id="terminology">
 <section id="section-1.1">
         <h3 id="name-terminology">
@@ -1416,53 +1410,48 @@ to minimize CBOR payloads and URI length.<a href="#section-1-5" class="pilcrow">
 <p id="section-1.1-4">The following terms are defined in the CoAP protocol <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span>: Confirmable Message, Content-Format, Endpoint.<a href="#section-1.1-4" class="pilcrow">¶</a></p>
 <p id="section-1.1-5">The following terms are defined in this document:<a href="#section-1.1-5" class="pilcrow">¶</a></p>
 <span class="break"></span><dl class="dlParallel" id="section-1.1-6">
-          <dt id="section-1.1-6.1">data node resource:</dt>
+          <dt id="section-1.1-6.1">datastore resource:</dt>
           <dd style="margin-left: 1.5em" id="section-1.1-6.2">
-            <p id="section-1.1-6.2.1">a CoAP resource that models a YANG data node.<a href="#section-1.1-6.2.1" class="pilcrow">¶</a></p>
+            <p id="section-1.1-6.2.1">a CoAP resource that models a YANG datastore.<a href="#section-1.1-6.2.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
-<dt id="section-1.1-6.3">datastore resource:</dt>
+<dt id="section-1.1-6.3">event stream resource:</dt>
           <dd style="margin-left: 1.5em" id="section-1.1-6.4">
-            <p id="section-1.1-6.4.1">a CoAP resource that models a YANG datastore.<a href="#section-1.1-6.4.1" class="pilcrow">¶</a></p>
+            <p id="section-1.1-6.4.1">a CoAP resource used by clients to observe YANG notifications.<a href="#section-1.1-6.4.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
-<dt id="section-1.1-6.5">event stream resource:</dt>
+<dt id="section-1.1-6.5">notification instance:</dt>
           <dd style="margin-left: 1.5em" id="section-1.1-6.6">
-            <p id="section-1.1-6.6.1">a CoAP resource used by clients to observe YANG notifications.<a href="#section-1.1-6.6.1" class="pilcrow">¶</a></p>
-</dd>
-          <dd class="break"></dd>
-<dt id="section-1.1-6.7">notification instance:</dt>
-          <dd style="margin-left: 1.5em" id="section-1.1-6.8">
-            <p id="section-1.1-6.8.1">An instance of a schema node of type notification, specified in a YANG module
+            <p id="section-1.1-6.6.1">An instance of a schema node of type notification, specified in a YANG module
 implemented by the server. The instance is generated in the server at the occurrence
-of the corresponding event and reported by an event stream resource.<a href="#section-1.1-6.8.1" class="pilcrow">¶</a></p>
+of the corresponding event and reported by an event stream resource.<a href="#section-1.1-6.6.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
-<dt id="section-1.1-6.9">list instance identifier:</dt>
+<dt id="section-1.1-6.7">list instance identifier:</dt>
+          <dd style="margin-left: 1.5em" id="section-1.1-6.8">
+            <p id="section-1.1-6.8.1">Handle used to identify a YANG data node that is an instance of a YANG "list",
+specified with the values of the key leaves of the list.<a href="#section-1.1-6.8.1" class="pilcrow">¶</a></p>
+</dd>
+          <dd class="break"></dd>
+<dt id="section-1.1-6.9">single instance identifier:</dt>
           <dd style="margin-left: 1.5em" id="section-1.1-6.10">
-            <p id="section-1.1-6.10.1">Handle used to identify a YANG data node that is an instance of a YANG "list",
-specified with the values of the key leaves of the list.<a href="#section-1.1-6.10.1" class="pilcrow">¶</a></p>
-</dd>
-          <dd class="break"></dd>
-<dt id="section-1.1-6.11">single instance identifier:</dt>
-          <dd style="margin-left: 1.5em" id="section-1.1-6.12">
-            <p id="section-1.1-6.12.1">Handle used to identify a specific data node which can be instantiated only
+            <p id="section-1.1-6.10.1">Handle used to identify a specific data node which can be instantiated only
 once. This includes data nodes defined at the root of a YANG module and
 data nodes defined within a container. This excludes data nodes defined
-within a list or any children of these data nodes.<a href="#section-1.1-6.12.1" class="pilcrow">¶</a></p>
+within a list or any children of these data nodes.<a href="#section-1.1-6.10.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
-<dt id="section-1.1-6.13">instance-identifier:</dt>
+<dt id="section-1.1-6.11">instance-identifier:</dt>
+          <dd style="margin-left: 1.5em" id="section-1.1-6.12">
+            <p id="section-1.1-6.12.1">List instance identifier or single instance identifier.<a href="#section-1.1-6.12.1" class="pilcrow">¶</a></p>
+</dd>
+          <dd class="break"></dd>
+<dt id="section-1.1-6.13">instance-value:</dt>
           <dd style="margin-left: 1.5em" id="section-1.1-6.14">
-            <p id="section-1.1-6.14.1">List instance identifier or single instance identifier.<a href="#section-1.1-6.14.1" class="pilcrow">¶</a></p>
-</dd>
-          <dd class="break"></dd>
-<dt id="section-1.1-6.15">instance-value:</dt>
-          <dd style="margin-left: 1.5em" id="section-1.1-6.16">
-            <p id="section-1.1-6.16.1">The value assigned to a data node instance. Instance-values are serialized into
+            <p id="section-1.1-6.14.1">The value assigned to a data node instance. Instance-values are serialized into
 the payload according to the rules defined in <span><a href="https://rfc-editor.org/rfc/rfc9254#section-4" class="relref">Section 4</a> of [<a href="#RFC9254" class="cite xref">RFC9254</a>]</span>.
 In a yang-instances data item, the reference SID applying to the
-instance-value is provided by the SID in the corresponding instance-identifier.<a href="#section-1.1-6.16.1" class="pilcrow">¶</a></p>
+instance-value is provided by the SID in the corresponding instance-identifier.<a href="#section-1.1-6.14.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
 </dl>
@@ -1701,8 +1690,8 @@ to significantly reduce the size of identifiers used in CORECONF, numeric
 <a href="#section-2.2.1" class="section-number selfRef">2.2.1. </a><a href="#name-instance-identifiers" class="section-name selfRef">Instance-identifiers</a>
           </h4>
 <p id="section-2.2.1-1">Instance-identifiers are used to uniquely identify data node instances within a datastore. This YANG built-in type is defined in <span><a href="https://rfc-editor.org/rfc/rfc7950#section-9.13" class="relref">Section 9.13</a> of [<a href="#RFC7950" class="cite xref">RFC7950</a>]</span>. An instance-identifier is composed of the data node identifier (i.e., a SID) and, for data nodes within list(s), the keys used to index within these list(s).<a href="#section-2.2.1-1" class="pilcrow">¶</a></p>
-<p id="section-2.2.1-2">In CORECONF, instance-identifiers are carried in the payload of FETCH
-and PATCH requests.
+<p id="section-2.2.1-2">In CORECONF, instance-identifiers are carried in the payload of FETCH,
+iPATCH and POST requests.
 They are encoded in CBOR
 based on the rules defined in <span><a href="https://rfc-editor.org/rfc/rfc9254#section-6.13.1" class="relref">Section 6.13.1</a> of [<a href="#RFC9254" class="cite xref">RFC9254</a>]</span>.<a href="#section-2.2.1-2" class="pilcrow">¶</a></p>
 </section>
@@ -1861,16 +1850,6 @@ the CBOR sequence is a map of one instance-identifier and its instance-value:<a 
               <td class="text-left" rowspan="1" colspan="1">N/A</td>
             </tr>
             <tr>
-              <td class="text-left" rowspan="1" colspan="1">POST request</td>
-              <td class="text-left" rowspan="1" colspan="1">datastore</td>
-              <td class="text-left" rowspan="1" colspan="1">application/yang-data+cbor; id=sid</td>
-            </tr>
-            <tr>
-              <td class="text-left" rowspan="1" colspan="1">POST response</td>
-              <td class="text-left" rowspan="1" colspan="1">datastore</td>
-              <td class="text-left" rowspan="1" colspan="1">N/A</td>
-            </tr>
-            <tr>
               <td class="text-left" rowspan="1" colspan="1">DELETE request</td>
               <td class="text-left" rowspan="1" colspan="1">datastore</td>
               <td class="text-left" rowspan="1" colspan="1">N/A</td>
@@ -1901,13 +1880,13 @@ the CBOR sequence is a map of one instance-identifier and its instance-value:<a 
               <td class="text-left" rowspan="1" colspan="1">application/yang-instances+cbor-seq</td>
             </tr>
             <tr>
-              <td class="text-left" rowspan="1" colspan="1">POST request</td>
-              <td class="text-left" rowspan="1" colspan="1">rpc, action</td>
+              <td class="text-left" rowspan="1" colspan="1">POST request (RPC, action)</td>
+              <td class="text-left" rowspan="1" colspan="1">datastore</td>
               <td class="text-left" rowspan="1" colspan="1">application/yang-instances+cbor-seq</td>
             </tr>
             <tr>
-              <td class="text-left" rowspan="1" colspan="1">POST response</td>
-              <td class="text-left" rowspan="1" colspan="1">rpc, action</td>
+              <td class="text-left" rowspan="1" colspan="1">POST response (RPC, action)</td>
+              <td class="text-left" rowspan="1" colspan="1">datastore</td>
               <td class="text-left" rowspan="1" colspan="1">application/yang-instances+cbor-seq</td>
             </tr>
             <tr>
@@ -1920,6 +1899,14 @@ the CBOR sequence is a map of one instance-identifier and its instance-value:<a 
 </div>
 <p id="section-2.3-13">No Media-Type (N/A) is used if the method request or response does not
 carry a payload.<a href="#section-2.3-13" class="pilcrow">¶</a></p>
+<p id="section-2.3-14">A CORECONF client <span class="bcp14">MUST</span> include a Content-Format Option in every request that
+carries a payload, indicating the Media-Type given in <a href="#tbl-mt-uses" class="auto internal xref">Table 1</a>.
+<span><a href="https://rfc-editor.org/rfc/rfc7252#section-5.5.1" class="relref">Section 5.5.1</a> of [<a href="#RFC7252" class="cite xref">RFC7252</a>]</span> lets a recipient infer a missing Content-Format
+from the application context or from the payload; a CORECONF server does
+neither. It <span class="bcp14">MUST</span> respond with 4.15 (Unsupported Content-Format) to a request
+that carries a payload without a Content-Format Option, or with a
+Content-Format other than the one given in <a href="#tbl-mt-uses" class="auto internal xref">Table 1</a> for that method and
+resource.<a href="#section-2.3-14" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="unified-datastore">
@@ -1991,7 +1978,14 @@ at least one discoverable management resource of resource type (rt): core.c.ds.
 The path of the discoverable management resource is left to implementers to
 select (see <a href="#discovery" class="auto internal xref">Section 5</a>).<a href="#section-3-1" class="pilcrow">¶</a></p>
 <p id="section-3-2">YANG data node instances are accessible by performing FETCH and iPATCH
-operations on the datastore resource.<a href="#section-3-2" class="pilcrow">¶</a></p>
+operations on the datastore resource.
+CORECONF does not define a CoAP resource for each data node, and SIDs do not
+appear in URIs: a data node instance is addressed by its instance-identifier,
+carried in the payload of a request to the datastore resource.
+URIs locate resources; which data nodes a server implements is described by
+the YANG library (<a href="#yang-library" class="auto internal xref">Section 5.1</a>).
+Discovering data nodes through links that carry more metadata than a URI is
+out of scope of this document.<a href="#section-3-2" class="pilcrow">¶</a></p>
 <p id="section-3-3">CORECONF also supports event stream resources used to observe notification instances.
 Event stream resources can be discovered using resource type (rt): core.c.es.<a href="#section-3-3" class="pilcrow">¶</a></p>
 <p id="section-3-4">The description of the CORECONF management interface is shown in the table below:<a href="#section-3-4" class="pilcrow">¶</a></p>
@@ -2133,8 +2127,8 @@ requested data nodes will be processed in the reply.<a href="#section-3.1.1-1" c
             </tbody>
           </table>
 </div>
-<p id="section-3.1.1-4">This option is only allowed for GET and FETCH methods on datastore and
-data node resources.  A 4.02 (Bad Option) error is returned if used for other
+<p id="section-3.1.1-4">This option is only allowed for GET and FETCH methods on the datastore
+resource.  A 4.02 (Bad Option) error is returned if used for other
 methods or resource types.<a href="#section-3.1.1-4" class="pilcrow">¶</a></p>
 <p id="section-3.1.1-5">If this query parameter is not present, the default value is "a" (the quotes
 are added for readability, but they are not part of the payload).<a href="#section-3.1.1-5" class="pilcrow">¶</a></p>
@@ -2176,9 +2170,9 @@ descendant nodes of the requested data nodes will be processed.<a href="#section
 that has a default value, and the leaf has not been given a value by any
 client yet, the server <span class="bcp14">MUST</span> return the default value of the leaf.<a href="#section-3.1.2-4" class="pilcrow">¶</a></p>
 <p id="section-3.1.2-5">If the target of a GET or FETCH method is a data node that represents a
-container or list that has child resources with default values,
-and these have not been given a value yet, the server <span class="bcp14">MUST NOT</span> return the
-child resource if <code>d</code>=<code>t</code>, and <span class="bcp14">MUST</span> return the child resource if <code>d</code>=<code>a</code>.<a href="#section-3.1.2-5" class="pilcrow">¶</a></p>
+container or list that has descendant data nodes with default values,
+and these have not been given a value yet, the server <span class="bcp14">MUST NOT</span> return those
+data nodes if <code>d</code>=<code>t</code>, and <span class="bcp14">MUST</span> return them if <code>d</code>=<code>a</code>.<a href="#section-3.1.2-5" class="pilcrow">¶</a></p>
 <p id="section-3.1.2-6">If this query parameter is not present, the default value is "t" (the quotes are
 added for readability, but they are not part of the payload).<a href="#section-3.1.2-6" class="pilcrow">¶</a></p>
 </section>
@@ -2195,9 +2189,9 @@ A CBOR undefined value (0xf7) is returned for each data node requested by the cl
 <p id="section-3.1.3-3">For compactness, indexes of the list instance identifiers returned by the FETCH response <span class="bcp14">SHOULD</span> be elided, only the SID is provided.
 That means that the client is responsible for remembering the full
 instance-identifiers in its request since no key values will be in the
-response.
-This approach may also help reduce implementation complexity since the format of each entry within the CBOR sequence of the FETCH response is identical to the format of the corresponding GET response.<a href="#section-3.1.3-3" class="pilcrow">¶</a></p>
-<span id="name-generic-format-of-fetch-int"></span><figure id="figure-2">
+response.<a href="#section-3.1.3-3" class="pilcrow">¶</a></p>
+<span id="name-generic-format-of-fetch-int"></span><div id="fig-fetch">
+<figure id="figure-2">
             <div class="lang-coap sourcecode" id="section-3.1.3-4.1">
 <pre>
 FETCH &lt;datastore resource&gt;  / Request /
@@ -2214,6 +2208,7 @@ Content-Format: TBD3 (application/yang-instances+cbor-seq)
 <figcaption><a href="#figure-2" class="selfRef">Figure 2</a>:
 <a href="#name-generic-format-of-fetch-int" class="selfRef">Generic format of FETCH interchange</a>
             </figcaption></figure>
+</div>
 <div id="fetch-example">
 <section id="section-3.1.3.1">
             <h5 id="name-fetch-examples">
@@ -2278,9 +2273,11 @@ arrays, so messages will preserve their order.<a href="#section-3.2.1-1" class="
           <h4 id="name-post">
 <a href="#section-3.2.2" class="section-number selfRef">3.2.2. </a><a href="#name-post" class="section-name selfRef">POST</a>
           </h4>
-<p id="section-3.2.2-1">The CoAP POST operation is used in CORECONF for the
-invocation of "ACTION" and "RPC" resources.
-Refer to <a href="#rpc" class="auto internal xref">Section 3.5</a> for details on "ACTION" and "RPC" resources.<a href="#section-3.2.2-1" class="pilcrow">¶</a></p>
+<p id="section-3.2.2-1">The CoAP POST method is used in CORECONF only to invoke an RPC or action,
+with a request sent to the datastore resource.
+Refer to <a href="#rpc" class="auto internal xref">Section 3.5</a> for details.
+POST is not used to create a datastore: PUT creates or replaces a whole
+datastore (<a href="#datastore-access" class="auto internal xref">Section 3.3</a>).<a href="#section-3.2.2-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="ipatch-operation">
@@ -2323,7 +2320,8 @@ In summary, if the CBOR patch payload contains a data node instance that is not 
 in the target, this instance is added. If the target contains the specified instance,
 the content of this instance is replaced with the value of the payload.
 A CBOR undefined value (0xf7) indicates the removal of an existing data node instance.<a href="#section-3.2.3-7" class="pilcrow">¶</a></p>
-<span id="name-generic-format-of-ipatch-in"></span><figure id="figure-3">
+<span id="name-generic-format-of-ipatch-in"></span><div id="fig-ipatch">
+<figure id="figure-3">
             <div class="lang-coap sourcecode" id="section-3.2.3-8.1">
 <pre>
 iPATCH &lt;datastore resource&gt;  / Request /
@@ -2337,6 +2335,7 @@ Content-Format: TBD3 (application/yang-instances+cbor-seq)
 <figcaption><a href="#figure-3" class="selfRef">Figure 3</a>:
 <a href="#name-generic-format-of-ipatch-in" class="selfRef">Generic format of iPATCH interchange</a>
             </figcaption></figure>
+</div>
 <div id="ipatch-example">
 <section id="section-3.2.3.1">
             <h5 id="name-ipatch-example">
@@ -2390,9 +2389,12 @@ Content-Format: TBD3 (application/yang-instances+cbor-seq)
         <h3 id="name-full-datastore-access">
 <a href="#section-3.3" class="section-number selfRef">3.3. </a><a href="#name-full-datastore-access" class="section-name selfRef">Full datastore access</a>
         </h3>
-<p id="section-3.3-1">The methods GET, PUT, POST, and DELETE can be used to request, replace, create,
-and delete a whole datastore respectively.<a href="#section-3.3-1" class="pilcrow">¶</a></p>
-<span id="name-generic-format-of-full-data"></span><figure id="figure-4">
+<p id="section-3.3-1">The methods GET, PUT, and DELETE can be used to request, create or replace,
+and delete a whole datastore respectively.
+A PUT that creates the datastore is answered with 2.01 (Created), and one that
+replaces it with 2.04 (Changed) (<span><a href="https://rfc-editor.org/rfc/rfc7252#section-5.8.3" class="relref">Section 5.8.3</a> of [<a href="#RFC7252" class="cite xref">RFC7252</a>]</span>).<a href="#section-3.3-1" class="pilcrow">¶</a></p>
+<span id="name-generic-format-of-full-data"></span><div id="fig-full-get">
+<figure id="figure-4">
           <div class="lang-coap sourcecode" id="section-3.3-2.1">
 <pre>
 GET &lt;datastore resource&gt;
@@ -2406,7 +2408,9 @@ Content-Format: 140 (application/yang-data+cbor; id=sid)
 <figcaption><a href="#figure-4" class="selfRef">Figure 4</a>:
 <a href="#name-generic-format-of-full-data" class="selfRef">Generic format of full datastore GET interchange</a>
           </figcaption></figure>
-<span id="name-generic-format-of-full-datas"></span><figure id="figure-5">
+</div>
+<span id="name-generic-format-of-full-datas"></span><div id="fig-full-put">
+<figure id="figure-5">
           <div class="lang-coap sourcecode" id="section-3.3-3.1">
 <pre>
 PUT &lt;datastore resource&gt;
@@ -2420,33 +2424,22 @@ Content-Format: 140 (application/yang-data+cbor; id=sid)
 <figcaption><a href="#figure-5" class="selfRef">Figure 5</a>:
 <a href="#name-generic-format-of-full-datas" class="selfRef">Generic format of full datastore PUT interchange</a>
           </figcaption></figure>
-<span id="name-generic-format-of-full-datast"></span><figure id="figure-6">
-          <div class="lang-coap sourcecode" id="section-3.3-4.1">
-<pre>
-POST &lt;datastore resource&gt;
-Content-Format: 140 (application/yang-data+cbor; id=sid)
-
-/  CBOR map of SID, instance-value /
-
-2.01 Created
-</pre>
 </div>
-<figcaption><a href="#figure-6" class="selfRef">Figure 6</a>:
-<a href="#name-generic-format-of-full-datast" class="selfRef">Generic format of full datastore POST interchange</a>
-          </figcaption></figure>
-<span id="name-generic-format-of-full-datasto"></span><figure id="figure-7">
-          <div class="lang-coap sourcecode" id="section-3.3-5.1">
+<span id="name-generic-format-of-full-datast"></span><div id="fig-full-delete">
+<figure id="figure-6">
+          <div class="lang-coap sourcecode" id="section-3.3-4.1">
 <pre>
 DELETE &lt;datastore resource&gt;
 
 2.02 Deleted
 </pre>
 </div>
-<figcaption><a href="#figure-7" class="selfRef">Figure 7</a>:
-<a href="#name-generic-format-of-full-datasto" class="selfRef">Generic format of full datastore DELETE interchange</a>
+<figcaption><a href="#figure-6" class="selfRef">Figure 6</a>:
+<a href="#name-generic-format-of-full-datast" class="selfRef">Generic format of full datastore DELETE interchange</a>
           </figcaption></figure>
-<p id="section-3.3-6">The content of the CBOR map represents the complete datastore of the server
-at the GET indication or after a successful processing of a PUT or POST request.<a href="#section-3.3-6" class="pilcrow">¶</a></p>
+</div>
+<p id="section-3.3-5">The content of the CBOR map represents the complete datastore of the server
+at the GET indication or after a successful processing of a PUT request.<a href="#section-3.3-5" class="pilcrow">¶</a></p>
 <div id="datastore-example">
 <section id="section-3.3.1">
           <h4 id="name-full-datastore-examples">
@@ -2493,7 +2486,7 @@ Content-Format: 140 (application/yang-data+cbor; id=sid)
 <a href="#section-3.4" class="section-number selfRef">3.4. </a><a href="#name-event-stream" class="section-name selfRef">Event stream</a>
         </h3>
 <p id="section-3.4-1">Event notification is an essential function for the management of servers.
-CORECONF allows notifications specified in YANG <span><a href="https://rfc-editor.org/rfc/rfc7950#section-7.16" class="relref">Section 7.16</a> of [<a href="#RFC7950" class="cite xref">RFC7950</a>]</span> to be
+CORECONF allows notifications specified in YANG (<span><a href="https://rfc-editor.org/rfc/rfc7950#section-7.16" class="relref">Section 7.16</a> of [<a href="#RFC7950" class="cite xref">RFC7950</a>]</span>) to be
 reported to a list
 of clients. The path for the default event stream can be discovered as
 described in <a href="#coap-interface" class="auto internal xref">Section 3</a>. The server <span class="bcp14">MAY</span> support additional event
@@ -2516,7 +2509,8 @@ described in <a href="#block" class="auto internal xref">Section 4</a>.<a href="
 the sequence is a single notification as described in <span><a href="https://rfc-editor.org/rfc/rfc9254#section-4.2.1" class="relref">Section 4.2.1</a> of [<a href="#RFC9254" class="cite xref">RFC9254</a>]</span>.
 (Accordingly, a message without any notification is an empty CBOR sequence,
  i.e., zero bytes.)<a href="#section-3.4-4" class="pilcrow">¶</a></p>
-<span id="name-generic-format-of-event-str"></span><figure id="figure-8">
+<span id="name-generic-format-of-event-str"></span><div id="fig-es-get">
+<figure id="figure-7">
           <div class="lang-coap sourcecode" id="section-3.4-5.1">
 <pre>
 GET &lt;stream-resource&gt;
@@ -2528,9 +2522,10 @@ Content-Format: TBD3 (application/yang-instances+cbor-seq)
 / CBOR sequence of CBOR maps of instance-identifier, instance-value /
 </pre>
 </div>
-<figcaption><a href="#figure-8" class="selfRef">Figure 8</a>:
+<figcaption><a href="#figure-7" class="selfRef">Figure 7</a>:
 <a href="#name-generic-format-of-event-str" class="selfRef">Generic format of event-stream GET interchange</a>
           </figcaption></figure>
+</div>
 <p id="section-3.4-6">The sequence of data node instances may contain identical items which have
 been generated at different times.<a href="#section-3.4-6" class="pilcrow">¶</a></p>
 <p id="section-3.4-7">A CORECONF server that can no longer provide the notifications of a stream
@@ -2557,7 +2552,8 @@ the content of the instance is sent to all clients observing the modified stream
 <p id="section-3.4.1-1">If only a subset of all possible notifications is of interest, a FETCH
 operation can be performed with a request payload of type
 application/yang-identifiers+cbor-seq that indicates which subset.<a href="#section-3.4.1-1" class="pilcrow">¶</a></p>
-<span id="name-generic-format-of-event-stre"></span><figure id="figure-9">
+<span id="name-generic-format-of-event-stre"></span><div id="fig-es-fetch">
+<figure id="figure-8">
             <div class="lang-coap sourcecode" id="section-3.4.1-2.1">
 <pre>
 FETCH &lt;stream-resource&gt;
@@ -2572,11 +2568,12 @@ Content-Format: TBD3 (application/yang-instances+cbor-seq)
 / CBOR sequence of CBOR maps of instance-identifier, instance-value /
 </pre>
 </div>
-<figcaption><a href="#figure-9" class="selfRef">Figure 9</a>:
+<figcaption><a href="#figure-8" class="selfRef">Figure 8</a>:
 <a href="#name-generic-format-of-event-stre" class="selfRef">Generic format of event-stream FETCH interchange</a>
             </figcaption></figure>
+</div>
 <p id="section-3.4.1-3">When filtering is not supported by a CORECONF server, the request
-payload can be ignored: all event notifications are then reported
+payload can be ignored (its Content-Format is still checked, see <a href="#media-type" class="auto internal xref">Section 2.3</a>): all event notifications are then reported
 independently of the presence and content of the request payload.<a href="#section-3.4.1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -2607,7 +2604,7 @@ module example-port {
 </pre><a href="#section-3.4.2-2" class="pilcrow">¶</a>
 </div>
 <p id="section-3.4.2-3">In this example the default event stream resource path /s is an example
-location discovered with a request similar to <a href="#discovery-ex-es" class="auto internal xref">Figure 13</a>. By executing a
+location discovered with a request similar to <a href="#discovery-ex-es" class="auto internal xref">Figure 11</a>. By executing a
 GET with Observe 0 on the default event stream resource the client receives the
 following response:<a href="#section-3.4.2-3" class="pilcrow">¶</a></p>
 <div class="lang-coap sourcecode" id="section-3.4.2-4">
@@ -2677,14 +2674,16 @@ is included in the filter.<a href="#section-3.4.2-8" class="pilcrow">¶</a></p>
 <a href="#section-3.5" class="section-number selfRef">3.5. </a><a href="#name-rpc-and-action-statements" class="section-name selfRef">RPC and Action statements</a>
         </h3>
 <p id="section-3.5-1">The YANG "action" and "RPC" statements specify the execution of a Remote
-Procedure Call (RPC) in the server.  It is invoked using a POST method to
-an "Action" or "RPC" resource instance.<a href="#section-3.5-1" class="pilcrow">¶</a></p>
+Procedure Call (RPC) in the server.  It is invoked using a POST request to
+the datastore resource. The payload identifies the RPC by its SID, or the
+action by its instance-identifier.<a href="#section-3.5-1" class="pilcrow">¶</a></p>
 <p id="section-3.5-2">The request payload contains the values assigned to the input container when specified.
 The response payload contains the values of the output container when specified.
 Both the input and output containers are encoded in CBOR using the rules defined in
 <span><a href="https://rfc-editor.org/rfc/rfc9254#section-4.2.1" class="relref">Section 4.2.1</a> of [<a href="#RFC9254" class="cite xref">RFC9254</a>]</span>.<a href="#section-3.5-2" class="pilcrow">¶</a></p>
 <p id="section-3.5-3">The returned success response code is 2.04 Changed.<a href="#section-3.5-3" class="pilcrow">¶</a></p>
-<span id="name-generic-format-of-rpc-and-a"></span><figure id="figure-10">
+<span id="name-generic-format-of-rpc-and-a"></span><div id="fig-rpc-action-post">
+<figure id="figure-9">
           <div class="lang-coap sourcecode" id="section-3.5-4.1">
 <pre>
 POST &lt;datastore resource&gt;
@@ -2698,9 +2697,10 @@ Content-Format: TBD3 (application/yang-instances+cbor-seq)
 / CBOR sequence of CBOR maps of instance-identifier, instance-value /
 </pre>
 </div>
-<figcaption><a href="#figure-10" class="selfRef">Figure 10</a>:
+<figcaption><a href="#figure-9" class="selfRef">Figure 9</a>:
 <a href="#name-generic-format-of-rpc-and-a" class="selfRef">Generic format of RPC and action POST interchange</a>
           </figcaption></figure>
+</div>
 <div id="rpc-example">
 <section id="section-3.5.1">
           <h4 id="name-rpc-example">
@@ -2927,10 +2927,13 @@ indefinite-length encoded array.)<a href="#section-4-3" class="pilcrow">¶</a></
       <h2 id="name-application-discovery">
 <a href="#section-5" class="section-number selfRef">5. </a><a href="#name-application-discovery" class="section-name selfRef">Application Discovery</a>
       </h2>
-<p id="section-5-1">Two application discovery mechanisms are supported by CORECONF, the YANG library
-data model as defined by <span>[<a href="#I-D.ietf-core-yang-library" class="cite xref">I-D.ietf-core-yang-library</a>]</span> and
-the CORE resource discovery <span>[<a href="#RFC6690" class="cite xref">RFC6690</a>]</span>.
-Implementers may choose to implement one or the other or both.<a href="#section-5-1" class="pilcrow">¶</a></p>
+<p id="section-5-1">Two application discovery mechanisms are supported by CORECONF, and they answer
+different questions.
+CoRE resource discovery <span>[<a href="#RFC6690" class="cite xref">RFC6690</a>]</span> locates the CORECONF resources: the
+datastore and the event streams.
+The YANG library data model <span>[<a href="#I-D.ietf-core-yang-library" class="cite xref">I-D.ietf-core-yang-library</a>]</span>, read from the
+datastore, describes which modules, and therefore which data nodes, the server
+implements.<a href="#section-5-1" class="pilcrow">¶</a></p>
 <div id="yang-library">
 <section id="section-5.1">
         <h3 id="name-yang-library">
@@ -2941,21 +2944,30 @@ list of modules, features, and deviations supported by the CORECONF server.
 From this information, CORECONF clients can infer the list of data nodes supported
 and the interaction model to be used to access them. This module also contains
 the list of datastores implemented.<a href="#section-5.1-1" class="pilcrow">¶</a></p>
-<p id="section-5.1-2">As described in <span>[<a href="#RFC6690" class="cite xref">RFC6690</a>]</span>, the location of the YANG library can be found by
-sending a GET request to
-"/.well-known/core" including a resource type (RT) parameter with the value
-"core.c.yl". Upon success, the return payload will contain the root resource
-of the YANG library module.<a href="#section-5.1-2" class="pilcrow">¶</a></p>
-<p id="section-5.1-3">The following example assumes that the SID of the YANG library is 2351 (<code>kv</code> after
-encoding as specified in <a href="#id-compression" class="auto internal xref">Section 2.2</a>) and that the server uses /c as
-datastore resource path.<a href="#section-5.1-3" class="pilcrow">¶</a></p>
+<p id="section-5.1-2">The YANG library is not a separate CoAP resource. When a server implements
+<span>[<a href="#I-D.ietf-core-yang-library" class="cite xref">I-D.ietf-core-yang-library</a>]</span>, its data is part of the datastore, and a client
+retrieves it like any other data node: with a FETCH request
+(<a href="#fetch" class="auto internal xref">Section 3.1.3</a>) to the datastore resource for the SID of the 'yang-library'
+container, as assigned in the .sid file of that module.
+A server that does not implement the YANG library returns the CBOR undefined
+value for that SID.<a href="#section-5.1-2" class="pilcrow">¶</a></p>
+<p id="section-5.1-3">The following example assumes that the server uses /c as the datastore
+resource path, and that the SID of the 'yang-library' container is 2351.<a href="#section-5.1-3" class="pilcrow">¶</a></p>
 <div class="lang-coap sourcecode" id="section-5.1-4">
 <pre>
-GET /.well-known/core?rt=core.c.yl
+FETCH /c
+Content-Format: TBD2 (application/yang-identifiers+cbor-seq)
 
-RES: 2.05 Content
-Content-Format: 40 (application/link-format)
-&lt;/c/kv&gt;;rt="core.c.yl"
+2351             / yang-library (SID 2351) /
+
+2.05 Content
+Content-Format: TBD3 (application/yang-instances+cbor-seq)
+
+{
+  2351 : {       / yang-library (SID 2351) /
+    / ... /
+  }
+}
 </pre><a href="#section-5.1-4" class="pilcrow">¶</a>
 </div>
 </section>
@@ -2965,9 +2977,7 @@ Content-Format: 40 (application/link-format)
         <h3 id="name-resource-discovery">
 <a href="#section-5.2" class="section-number selfRef">5.2. </a><a href="#name-resource-discovery" class="section-name selfRef">Resource Discovery</a>
         </h3>
-<p id="section-5.2-1">As some CoAP interfaces and services might not support the YANG library
-interface and still be interested to discover resources that are available,
-implementations <span class="bcp14">MAY</span> choose to support discovery of all available
+<p id="section-5.2-1">Implementations <span class="bcp14">MAY</span> choose to support discovery of all available CORECONF
 resources using "/.well-known/core" as defined by <span>[<a href="#RFC6690" class="cite xref">RFC6690</a>]</span>.<a href="#section-5.2-1" class="pilcrow">¶</a></p>
 <div id="datastore-discovery">
 <section id="section-5.2.1">
@@ -2993,8 +3003,8 @@ sid               = 1*DIGIT
 <p id="section-5.2.1-5">The following example assumes that the server uses /c as datastore resource
 path.<a href="#section-5.2.1-5" class="pilcrow">¶</a></p>
 <span id="name-discovery-example-data-stor"></span><div id="discovery-ex-ds">
-<figure id="figure-11">
-            <div class="alignLeft art-coap art-text artwork" id="section-5.2.1-6.1">
+<figure id="figure-10">
+            <div class="lang-coap sourcecode" id="section-5.2.1-6.1">
 <pre>
 GET /.well-known/core?rt=core.c.ds
 
@@ -3004,64 +3014,26 @@ Content-Format: 40 (application/link-format)
 &lt;/c&gt;; rt="core.c.ds";ds=1029
 </pre>
 </div>
-<figcaption><a href="#figure-11" class="selfRef">Figure 11</a>:
+<figcaption><a href="#figure-10" class="selfRef">Figure 10</a>:
 <a href="#name-discovery-example-data-stor" class="selfRef">Discovery Example: Data Store</a>
             </figcaption></figure>
 </div>
 </section>
 </div>
-<div id="datanode-discovery">
-<section id="section-5.2.2">
-          <h4 id="name-data-node-resource-discover">
-<a href="#section-5.2.2" class="section-number selfRef">5.2.2. </a><a href="#name-data-node-resource-discover" class="section-name selfRef">Data node Resource Discovery</a>
-          </h4>
-<p id="section-5.2.2-1">If implemented, the presence and location of (path to) each data node
-implemented by the CORECONF server are discovered by sending a GET request to
-"/.well-known/core" including a resource type (RT) parameter with the value
-"core.c.dn".<a href="#section-5.2.2-1" class="pilcrow">¶</a></p>
-<p id="section-5.2.2-2">Upon success, the return payload contains the SID assigned to each data node
-and their location.<a href="#section-5.2.2-2" class="pilcrow">¶</a></p>
-<p id="section-5.2.2-3">The example below shows the discovery of the presence and location of
-data nodes. Data nodes '/ietf-system:system-state/clock/boot-datetime' (SID 1722)
-and '/ietf-system:system-state/clock/current-datetime' (SID 1723) are returned.
-The example assumes that the server uses /c as datastore resource path.<a href="#section-5.2.2-3" class="pilcrow">¶</a></p>
-<span id="name-discovery-example-data-node"></span><div id="discovery-ex-dn">
-<figure id="figure-12">
-            <div class="alignLeft art-coap art-text artwork" id="section-5.2.2-4.1">
-<pre>
-GET /.well-known/core?rt=core.c.dn
-
-2.05 Content
-Content-Format: 40 (application/link-format)
-
-&lt;/c/a6&gt;;rt="core.c.dn",
-&lt;/c/a7&gt;;rt="core.c.dn"
-</pre>
-</div>
-<figcaption><a href="#figure-12" class="selfRef">Figure 12</a>:
-<a href="#name-discovery-example-data-node" class="selfRef">Discovery Example: Data Node</a>
-            </figcaption></figure>
-</div>
-<p id="section-5.2.2-5">Without additional filtering, the list of data nodes may become prohibitively
-long. If this is the case implementations <span class="bcp14">SHOULD</span> support a way to obtain all
-links using multiple GET requests (for example through some form of
-pagination).<a href="#section-5.2.2-5" class="pilcrow">¶</a></p>
-</section>
-</div>
 <div id="event-stream-resource-discovery">
-<section id="section-5.2.3">
+<section id="section-5.2.2">
           <h4 id="name-event-stream-resource-disco">
-<a href="#section-5.2.3" class="section-number selfRef">5.2.3. </a><a href="#name-event-stream-resource-disco" class="section-name selfRef">Event stream Resource Discovery</a>
+<a href="#section-5.2.2" class="section-number selfRef">5.2.2. </a><a href="#name-event-stream-resource-disco" class="section-name selfRef">Event stream Resource Discovery</a>
           </h4>
-<p id="section-5.2.3-1">The presence and location of (path to) each event stream implemented by the CORECONF server are
+<p id="section-5.2.2-1">The presence and location of (path to) each event stream implemented by the CORECONF server are
 discovered by sending a GET request to "/.well-known/core" including a resource type (RT)
-parameter with the value "core.c.es".<a href="#section-5.2.3-1" class="pilcrow">¶</a></p>
-<p id="section-5.2.3-2">Upon success, the return payload contains the list of event stream resources.<a href="#section-5.2.3-2" class="pilcrow">¶</a></p>
-<p id="section-5.2.3-3">The following example assumes that the server uses /s as the default event stream
-resource.<a href="#section-5.2.3-3" class="pilcrow">¶</a></p>
+parameter with the value "core.c.es".<a href="#section-5.2.2-1" class="pilcrow">¶</a></p>
+<p id="section-5.2.2-2">Upon success, the return payload contains the list of event stream resources.<a href="#section-5.2.2-2" class="pilcrow">¶</a></p>
+<p id="section-5.2.2-3">The following example assumes that the server uses /s as the default event stream
+resource.<a href="#section-5.2.2-3" class="pilcrow">¶</a></p>
 <span id="name-discovery-example-event-str"></span><div id="discovery-ex-es">
-<figure id="figure-13">
-            <div class="alignLeft art-coap art-text artwork" id="section-5.2.3-4.1">
+<figure id="figure-11">
+            <div class="lang-coap sourcecode" id="section-5.2.2-4.1">
 <pre>
 GET /.well-known/core?rt=core.c.es
 
@@ -3070,7 +3042,7 @@ Content-Format:  40 (application/link-format)
 &lt;/s&gt;;rt="core.c.es"
 </pre>
 </div>
-<figcaption><a href="#figure-13" class="selfRef">Figure 13</a>:
+<figcaption><a href="#figure-11" class="selfRef">Figure 11</a>:
 <a href="#name-discovery-example-event-str" class="selfRef">Discovery Example: Event Stream</a>
             </figcaption></figure>
 </div>
@@ -3092,16 +3064,16 @@ the datastore.<a href="#section-6-1" class="pilcrow">¶</a></p>
 <p id="section-6-3">The following list of common CoAP errors should be implemented by CORECONF servers. This list is not exhaustive, other errors defined by CoAP and associated RFCs may be applicable.<a href="#section-6-3" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-6-4.1">
-          <p id="section-6-4.1.1">Error 4.01 (Unauthorized) is returned by the CORECONF server when the CORECONF client is not authorized to perform the requested action on the targeted resource (i.e., data node, datastore, rpc, action or event stream).<a href="#section-6-4.1.1" class="pilcrow">¶</a></p>
+          <p id="section-6-4.1.1">Error 4.01 (Unauthorized) is returned by the CORECONF server when the CORECONF client is not authorized to perform the requested action on the targeted resource (i.e., datastore or event stream), or on a data node, RPC or action within the datastore.<a href="#section-6-4.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-6-4.2">
           <p id="section-6-4.2.1">Error 4.02 (Bad Option) is returned by the CORECONF server when one or more CoAP options are unknown or malformed.<a href="#section-6-4.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-6-4.3">
-          <p id="section-6-4.3.1">Error 4.04 (Not Found) is returned by the CORECONF server when the CORECONF client is requesting a non-instantiated resource (i.e., data node, datastore, rpc, action or event stream).<a href="#section-6-4.3.1" class="pilcrow">¶</a></p>
+          <p id="section-6-4.3.1">Error 4.04 (Not Found) is returned by the CORECONF server when the CORECONF client is requesting a non-instantiated resource (i.e., datastore or event stream).<a href="#section-6-4.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-6-4.4">
-          <p id="section-6-4.4.1">Error 4.05 (Method Not Allowed) is returned by the CORECONF server when the CORECONF client is requesting a method not supported on the targeted resource. (e.g., GET on an rpc, PUT or POST on a data node with "config" set to false).<a href="#section-6-4.4.1" class="pilcrow">¶</a></p>
+          <p id="section-6-4.4.1">Error 4.05 (Method Not Allowed) is returned by the CORECONF server when the CORECONF client is requesting a method not supported on the targeted resource. (e.g., PUT on an event stream resource).<a href="#section-6-4.4.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-6-4.5">
           <p id="section-6-4.5.1">Error 4.08 (Request Entity Incomplete) is returned by the CORECONF server if one or multiple blocks of a block transfer request is missing, see <span>[<a href="#RFC7959" class="cite xref">RFC7959</a>]</span> for more details.<a href="#section-6-4.5.1" class="pilcrow">¶</a></p>
@@ -3110,7 +3082,7 @@ the datastore.<a href="#section-6-1" class="pilcrow">¶</a></p>
           <p id="section-6-4.6.1">Error 4.13 (Request Entity Too Large) may be returned by the CORECONF server during a block transfer request, see <span>[<a href="#RFC7959" class="cite xref">RFC7959</a>]</span> for more details.<a href="#section-6-4.6.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-6-4.7">
-          <p id="section-6-4.7.1">Error 4.15 (Unsupported Content-Format) is returned by the CORECONF server when the Content-Format used in the request does not match those specified in <a href="#media-type" class="auto internal xref">Section 2.3</a>.<a href="#section-6-4.7.1" class="pilcrow">¶</a></p>
+          <p id="section-6-4.7.1">Error 4.15 (Unsupported Content-Format) is returned by the CORECONF server when a request that carries a payload has no Content-Format Option, or when the Content-Format used in the request does not match the one given for that method and resource in <a href="#tbl-mt-uses" class="auto internal xref">Table 1</a>.<a href="#section-6-4.7.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 <p id="section-6-5">The CORECONF server <span class="bcp14">MUST</span> also enforce the different constraints associated with the YANG data models implemented. These constraints are described in <span><a href="https://rfc-editor.org/rfc/rfc7950#section-8" class="relref">Section 8</a> of [<a href="#RFC7950" class="cite xref">RFC7950</a>]</span>. These errors are reported using the CoAP error code 4.00 (Bad Request) and may have the following error container, defined as a YANG data structure <span>[<a href="#RFC8791" class="cite xref">RFC8791</a>]</span>, as payload. The YANG definition and associated .sid file are available in <a href="#ietf-coreconf-yang" class="auto internal xref">Appendix A</a> and <a href="#ietf-coreconf-sid" class="auto internal xref">Appendix B</a>. The error container is encoded using the encoding rules of a YANG data template as defined in <span><a href="https://rfc-editor.org/rfc/rfc9254#section-5" class="relref">Section 5</a> of [<a href="#RFC9254" class="cite xref">RFC9254</a>]</span>.<a href="#section-6-5" class="pilcrow">¶</a></p>
@@ -3230,27 +3202,32 @@ only to authorized parties. CORECONF re-uses the security mechanisms already ava
 this includes DTLS <span>[<a href="#RFC9147" class="cite xref">RFC9147</a>]</span><span>[<a href="#RFC6347" class="cite xref">RFC6347</a>]</span> and OSCORE <span>[<a href="#RFC8613" class="cite xref">RFC8613</a>]</span> for protected access to
 resources, as well as suitable authentication and authorization mechanisms, for
 example those defined in ACE OAuth <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>.<a href="#section-7-1" class="pilcrow">¶</a></p>
-<p id="section-7-2">All the security considerations of <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span>, <span>[<a href="#RFC7959" class="cite xref">RFC7959</a>]</span>, <span>[<a href="#RFC8132" class="cite xref">RFC8132</a>]</span> and
-<span>[<a href="#RFC7641" class="cite xref">RFC7641</a>]</span> apply to this document as well. The use of NoSec (<span><a href="https://rfc-editor.org/rfc/rfc7252#section-9" class="relref">Section 9</a> of [<a href="#RFC7252" class="cite xref">RFC7252</a>]</span>), when OSCORE
-is not used, is <span class="bcp14">NOT RECOMMENDED</span>.<a href="#section-7-2" class="pilcrow">¶</a></p>
-<p id="section-7-3">In addition, mechanisms for authentication and authorization may need to be
-selected if not provided with the CoAP security mode.<a href="#section-7-3" class="pilcrow">¶</a></p>
-<p id="section-7-4">As <span>[<a href="#RFC9254" class="cite xref">RFC9254</a>]</span> and <span>[<a href="#RFC4648" class="cite xref">RFC4648</a>]</span> are used for payload and SID
-encoding, the security considerations of those documents also need to be
-well-understood.<a href="#section-7-4" class="pilcrow">¶</a></p>
-<p id="section-7-5">The YANG module specified in this document defines a schema for data that is
-designed to be accessed via CORECONF itself. Which secure transports are mandatory to implement is
-an open issue (see <a href="#open-issues" class="auto internal xref">Appendix D</a>).<a href="#section-7-5" class="pilcrow">¶</a></p>
-<p id="section-7-6">The module does not define any configuration or state data nodes and the usual analysis of which subtrees and data nodes are sensitive or
-vulnerable to write or read operations does not apply to it.<a href="#section-7-6" class="pilcrow">¶</a></p>
-<p id="section-7-7">What does deserve attention is the content a server places in the error
+<p id="section-7-2">This specification does not define a mandatory-to-implement security
+mechanism. Applications of CORECONF differ too much for a single security
+profile to fit them all: DTLS and OSCORE are examples of mechanisms that a
+deployment can use, and other solutions are possible. Which mechanism is used
+is left to the deployment, and to the specifications that profile CORECONF
+for it.<a href="#section-7-2" class="pilcrow">¶</a></p>
+<p id="section-7-3">All the security considerations of <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span>, <span>[<a href="#RFC7959" class="cite xref">RFC7959</a>]</span>, <span>[<a href="#RFC8132" class="cite xref">RFC8132</a>]</span> and
+<span>[<a href="#RFC7641" class="cite xref">RFC7641</a>]</span> apply to this document as well. The use of NoSec (<span><a href="https://rfc-editor.org/rfc/rfc7252#section-9" class="relref">Section 9</a> of [<a href="#RFC7252" class="cite xref">RFC7252</a>]</span>), when the CoAP messages are not
+protected by OSCORE or by another security mechanism, is <span class="bcp14">NOT RECOMMENDED</span>.<a href="#section-7-3" class="pilcrow">¶</a></p>
+<p id="section-7-4">In addition, mechanisms for authentication and authorization may need to be
+selected if not provided with the CoAP security mode.<a href="#section-7-4" class="pilcrow">¶</a></p>
+<p id="section-7-5">As <span>[<a href="#RFC9254" class="cite xref">RFC9254</a>]</span> is used for payload encoding, its security considerations
+also need to be well-understood.<a href="#section-7-5" class="pilcrow">¶</a></p>
+<p id="section-7-6">The YANG module specified in this document defines a schema for data that is
+designed to be accessed via CORECONF itself, protected by one of the
+mechanisms discussed above.<a href="#section-7-6" class="pilcrow">¶</a></p>
+<p id="section-7-7">The module does not define any configuration or state data nodes and the usual analysis of which subtrees and data nodes are sensitive or
+vulnerable to write or read operations does not apply to it.<a href="#section-7-7" class="pilcrow">¶</a></p>
+<p id="section-7-8">What does deserve attention is the content a server places in the error
 structure (<a href="#error-handling" class="auto internal xref">Section 6</a>).
 The 'error-data-node' leaf carries an instance-identifier, and 'error-message'
 carries free text. A server that returns either to a client that is not
 authorized to see the corresponding part of the datastore discloses the shape
 of its data model, and possibly the existence of specific instances, through
 the error path. A server <span class="bcp14">SHOULD</span> limit the detail it reports in an error
-response to what the requesting client is authorized to read.<a href="#section-7-7" class="pilcrow">¶</a></p>
+response to what the requesting client is authorized to read.<a href="#section-7-8" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="iana">
@@ -3281,16 +3258,6 @@ response to what the requesting client is authorized to read.<a href="#section-7
             <tr>
               <td class="text-left" rowspan="1" colspan="1">core.c.ds</td>
               <td class="text-left" rowspan="1" colspan="1">YANG datastore</td>
-              <td class="text-left" rowspan="1" colspan="1">RFC XXXX</td>
-            </tr>
-            <tr>
-              <td class="text-left" rowspan="1" colspan="1">core.c.dn</td>
-              <td class="text-left" rowspan="1" colspan="1">YANG data node</td>
-              <td class="text-left" rowspan="1" colspan="1">RFC XXXX</td>
-            </tr>
-            <tr>
-              <td class="text-left" rowspan="1" colspan="1">core.c.yl</td>
-              <td class="text-left" rowspan="1" colspan="1">YANG module library</td>
               <td class="text-left" rowspan="1" colspan="1">RFC XXXX</td>
             </tr>
             <tr>
@@ -3424,7 +3391,7 @@ Review range (0-255) to the "CoAP Content-Formats", within the "Constrained REST
 </div>
 <ul class="normal">
 <li class="normal" id="section-8.3-6.1">
-            <p id="section-8.3-6.1.1">Person &amp; email address to contact for further information: iesg&amp;ietf.org<a href="#section-8.3-6.1.1" class="pilcrow">¶</a></p>
+            <p id="section-8.3-6.1.1">Person &amp; email address to contact for further information: iesg@ietf.org<a href="#section-8.3-6.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-8.3-6.2">
             <p id="section-8.3-6.2.1">Intended usage: COMMON<a href="#section-8.3-6.2.1" class="pilcrow">¶</a></p>
@@ -3507,10 +3474,6 @@ document depends on those values: <a href="#datastore-discovery" class="auto int
 <dt id="RFC3688">[RFC3688]</dt>
         <dd>
 <span class="refAuthor">Mealling, M.</span>, <span class="refTitle">"The IETF XML Registry"</span>, <span class="seriesInfo">BCP 81</span>, <span class="seriesInfo">RFC 3688</span>, <span class="seriesInfo">DOI 10.17487/RFC3688</span>, <time datetime="2004-01" class="refDate">January 2004</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc3688">https://www.rfc-editor.org/rfc/rfc3688</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="RFC4648">[RFC4648]</dt>
-        <dd>
-<span class="refAuthor">Josefsson, S.</span>, <span class="refTitle">"The Base16, Base32, and Base64 Data Encodings"</span>, <span class="seriesInfo">RFC 4648</span>, <span class="seriesInfo">DOI 10.17487/RFC4648</span>, <time datetime="2006-10" class="refDate">October 2006</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc4648">https://www.rfc-editor.org/rfc/rfc4648</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC6020">[RFC6020]</dt>
         <dd>
@@ -3634,7 +3597,7 @@ document depends on those values: <a href="#datastore-discovery" class="auto int
       </h2>
 <p id="appendix-A-1">This appendix is normative.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
 <span id="name-ietf-coreconf-yang-module-2"></span><div id="yang-ietf-coreconf">
-<figure id="figure-14">
+<figure id="figure-12">
         <div class="breakable lang-yang sourcecode" id="appendix-A-2.1">
 <pre>&lt;CODE BEGINS&gt; file "ietf-coreconf@2026-03-02.yang"
 
@@ -3926,7 +3889,7 @@ module ietf-coreconf {
 
 &lt;CODE ENDS&gt;</pre>
 </div>
-<figcaption><a href="#figure-14" class="selfRef">Figure 14</a>:
+<figcaption><a href="#figure-12" class="selfRef">Figure 12</a>:
 <a href="#name-ietf-coreconf-yang-module-2" class="selfRef">ietf-coreconf YANG module</a>
         </figcaption></figure>
 </div>
@@ -3939,7 +3902,7 @@ module ietf-coreconf {
       </h2>
 <p id="appendix-B-1">This appendix is normative.<a href="#appendix-B-1" class="pilcrow">¶</a></p>
 <span id="name-ietf-coreconf-sid-file-2"></span><div id="yang-ietf-coreconf-sid">
-<figure id="figure-15">
+<figure id="figure-13">
         <div class="breakable lang-yang sourcecode" id="appendix-B-2.1">
 <pre>&lt;CODE BEGINS&gt; file "ietf-coreconf@2026-03-02.sid"
 
@@ -4110,7 +4073,7 @@ module ietf-coreconf {
 
 &lt;CODE ENDS&gt;</pre>
 </div>
-<figcaption><a href="#figure-15" class="selfRef">Figure 15</a>:
+<figcaption><a href="#figure-13" class="selfRef">Figure 13</a>:
 <a href="#name-ietf-coreconf-sid-file-2" class="selfRef">ietf-coreconf SID file</a>
         </figcaption></figure>
 </div>
@@ -4129,6 +4092,7 @@ next. A node has the same SID in every example in which it appears.<a href="#app
 small modules written for this document, because the two standard modules
 define no action and no notification.<a href="#appendix-C-2" class="pilcrow">¶</a></p>
 <p id="appendix-C-3">ietf-interfaces, and the identity ethernetCsmacd of iana-if-type:<a href="#appendix-C-3" class="pilcrow">¶</a></p>
+<div id="tbl-sid-interfaces">
 <table class="center" id="table-11">
         <caption><a href="#table-11" class="selfRef">Table 11</a></caption>
 <thead>
@@ -4197,7 +4161,9 @@ define no action and no notification.<a href="#appendix-C-2" class="pilcrow">¶<
           </tr>
         </tbody>
       </table>
+</div>
 <p id="appendix-C-5">ietf-system:<a href="#appendix-C-5" class="pilcrow">¶</a></p>
+<div id="tbl-sid-system">
 <table class="center" id="table-12">
         <caption><a href="#table-12" class="selfRef">Table 12</a></caption>
 <thead>
@@ -4233,14 +4199,14 @@ define no action and no notification.<a href="#appendix-C-2" class="pilcrow">¶<
             <td class="text-left" rowspan="1" colspan="1">boot-datetime</td>
             <td class="text-left" rowspan="1" colspan="1">1722</td>
             <td class="text-left" rowspan="1" colspan="1">
-              <a href="#datastore-example" class="auto internal xref">Section 3.3.1</a>, <a href="#datanode-discovery" class="auto internal xref">Section 5.2.2</a>
+              <a href="#datastore-example" class="auto internal xref">Section 3.3.1</a>
 </td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">current-datetime</td>
             <td class="text-left" rowspan="1" colspan="1">1723</td>
             <td class="text-left" rowspan="1" colspan="1">
-              <a href="#fetch-example" class="auto internal xref">Section 3.1.3.1</a>, <a href="#datastore-example" class="auto internal xref">Section 3.3.1</a>, <a href="#datanode-discovery" class="auto internal xref">Section 5.2.2</a>
+              <a href="#fetch-example" class="auto internal xref">Section 3.1.3.1</a>, <a href="#datastore-example" class="auto internal xref">Section 3.3.1</a>
 </td>
           </tr>
           <tr>
@@ -4287,7 +4253,9 @@ define no action and no notification.<a href="#appendix-C-2" class="pilcrow">¶<
           </tr>
         </tbody>
       </table>
+</div>
 <p id="appendix-C-7">The YANG library, as assumed in <a href="#yang-library" class="auto internal xref">Section 5.1</a>:<a href="#appendix-C-7" class="pilcrow">¶</a></p>
+<div id="tbl-sid-library">
 <table class="center" id="table-13">
         <caption><a href="#table-13" class="selfRef">Table 13</a></caption>
 <thead>
@@ -4299,7 +4267,7 @@ define no action and no notification.<a href="#appendix-C-2" class="pilcrow">¶<
         </thead>
         <tbody>
           <tr>
-            <td class="text-left" rowspan="1" colspan="1">YANG library</td>
+            <td class="text-left" rowspan="1" colspan="1">yang-library</td>
             <td class="text-left" rowspan="1" colspan="1">2351</td>
             <td class="text-left" rowspan="1" colspan="1">
               <a href="#yang-library" class="auto internal xref">Section 5.1</a>
@@ -4307,7 +4275,9 @@ define no action and no notification.<a href="#appendix-C-2" class="pilcrow">¶<
           </tr>
         </tbody>
       </table>
+</div>
 <p id="appendix-C-9">ietf-coreconf, defined in <a href="#ietf-coreconf-sid" class="auto internal xref">Appendix B</a>:<a href="#appendix-C-9" class="pilcrow">¶</a></p>
+<div id="tbl-sid-coreconf">
 <table class="center" id="table-14">
         <caption><a href="#table-14" class="selfRef">Table 14</a></caption>
 <thead>
@@ -4369,7 +4339,9 @@ define no action and no notification.<a href="#appendix-C-2" class="pilcrow">¶<
           </tr>
         </tbody>
       </table>
+</div>
 <p id="appendix-C-11">The module example-ops, used for the RPC:<a href="#appendix-C-11" class="pilcrow">¶</a></p>
+<div id="tbl-sid-example-ops">
 <table class="center" id="table-15">
         <caption><a href="#table-15" class="selfRef">Table 15</a></caption>
 <thead>
@@ -4403,7 +4375,9 @@ define no action and no notification.<a href="#appendix-C-2" class="pilcrow">¶<
           </tr>
         </tbody>
       </table>
+</div>
 <p id="appendix-C-13">The module example-server-farm, used for the action:<a href="#appendix-C-13" class="pilcrow">¶</a></p>
+<div id="tbl-sid-example-server-farm">
 <table class="center" id="table-16">
         <caption><a href="#table-16" class="selfRef">Table 16</a></caption>
 <thead>
@@ -4472,7 +4446,9 @@ define no action and no notification.<a href="#appendix-C-2" class="pilcrow">¶<
           </tr>
         </tbody>
       </table>
+</div>
 <p id="appendix-C-15">The module example-port, used for notifications:<a href="#appendix-C-15" class="pilcrow">¶</a></p>
+<div id="tbl-sid-example-port">
 <table class="center" id="table-17">
         <caption><a href="#table-17" class="selfRef">Table 17</a></caption>
 <thead>
@@ -4506,159 +4482,225 @@ define no action and no notification.<a href="#appendix-C-2" class="pilcrow">¶<
           </tr>
         </tbody>
       </table>
-</section>
 </div>
-<div id="open-issues">
-<section id="appendix-D">
-      <h2 id="name-open-issues">
-<a href="#appendix-D" class="section-number selfRef">Appendix D. </a><a href="#name-open-issues" class="section-name selfRef">Open Issues</a>
-      </h2>
-<p id="appendix-D-1">This section is to be removed before publishing as an RFC.<a href="#appendix-D-1" class="pilcrow">¶</a></p>
-<p id="appendix-D-2">The following issues are not resolved in this revision and are planned for
-discussion at IETF 127 (see <a href="https://github.com/core-wg/comi/issues">https://github.com/core-wg/comi/issues</a>):<a href="#appendix-D-2" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="appendix-D-3.1">
-          <p id="appendix-D-3.1.1">How a SID is encoded in a URI path segment, and whether CORECONF supports
-discovery of individual data nodes through such URIs, or only through FETCH
-and the YANG library (issue #19, pull request #26).<a href="#appendix-D-3.1.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-D-3.2">
-          <p id="appendix-D-3.2.1">Whether the Content-Format Option is required on a POST to the datastore
-resource, where the same method is used both to create the datastore and to
-invoke an RPC or action (issue #29).<a href="#appendix-D-3.2.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-D-3.3">
-          <p id="appendix-D-3.3.1">Which security mechanisms a CORECONF implementation is required to support.<a href="#appendix-D-3.3.1" class="pilcrow">¶</a></p>
-</li>
-      </ul>
 </section>
 </div>
 <div id="list-of-figures">
-<section id="appendix-E">
+<section id="appendix-D">
       <h2 id="name-list-of-figures">
 <a href="#name-list-of-figures" class="section-name selfRef">List of Figures</a>
       </h2>
-<span class="break"></span><dl class="dlCompact dlParallel" id="appendix-E-1">
-        <dt id="appendix-E-1.1">
+<span class="break"></span><dl class="dlCompact dlParallel" id="appendix-D-1">
+        <dt id="appendix-D-1.1">
 <a href="#archit" class="auto internal xref">Figure 1</a>:</dt>
-        <dd style="margin-left: 5.5em" id="appendix-E-1.2">
-          <p id="appendix-E-1.2.1"><a href="#archit" class="internal xref">Abstract CORECONF architecture</a><a href="#appendix-E-1.2.1" class="pilcrow">¶</a></p>
+        <dd style="margin-left: 5.5em" id="appendix-D-1.2">
+          <p id="appendix-D-1.2.1"><a href="#archit" class="internal xref">Abstract CORECONF architecture</a><a href="#appendix-D-1.2.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="appendix-E-1.3">
-<a href="#discovery-ex-ds" class="auto internal xref">Figure 11</a>:</dt>
-        <dd style="margin-left: 5.5em" id="appendix-E-1.4">
-          <p id="appendix-E-1.4.1"><a href="#discovery-ex-ds" class="internal xref">Discovery Example: Data Store</a><a href="#appendix-E-1.4.1" class="pilcrow">¶</a></p>
+<dt id="appendix-D-1.3">
+<a href="#fig-fetch" class="auto internal xref">Figure 2</a>:</dt>
+        <dd style="margin-left: 5.5em" id="appendix-D-1.4">
+          <p id="appendix-D-1.4.1"><a href="#fig-fetch" class="internal xref">Generic format of FETCH interchange</a><a href="#appendix-D-1.4.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="appendix-E-1.5">
-<a href="#discovery-ex-dn" class="auto internal xref">Figure 12</a>:</dt>
-        <dd style="margin-left: 5.5em" id="appendix-E-1.6">
-          <p id="appendix-E-1.6.1"><a href="#discovery-ex-dn" class="internal xref">Discovery Example: Data Node</a><a href="#appendix-E-1.6.1" class="pilcrow">¶</a></p>
+<dt id="appendix-D-1.5">
+<a href="#fig-ipatch" class="auto internal xref">Figure 3</a>:</dt>
+        <dd style="margin-left: 5.5em" id="appendix-D-1.6">
+          <p id="appendix-D-1.6.1"><a href="#fig-ipatch" class="internal xref">Generic format of iPATCH interchange</a><a href="#appendix-D-1.6.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="appendix-E-1.7">
-<a href="#discovery-ex-es" class="auto internal xref">Figure 13</a>:</dt>
-        <dd style="margin-left: 5.5em" id="appendix-E-1.8">
-          <p id="appendix-E-1.8.1"><a href="#discovery-ex-es" class="internal xref">Discovery Example: Event Stream</a><a href="#appendix-E-1.8.1" class="pilcrow">¶</a></p>
+<dt id="appendix-D-1.7">
+<a href="#fig-full-get" class="auto internal xref">Figure 4</a>:</dt>
+        <dd style="margin-left: 5.5em" id="appendix-D-1.8">
+          <p id="appendix-D-1.8.1"><a href="#fig-full-get" class="internal xref">Generic format of full datastore GET interchange</a><a href="#appendix-D-1.8.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="appendix-E-1.9">
-<a href="#yang-ietf-coreconf" class="auto internal xref">Figure 14</a>:</dt>
-        <dd style="margin-left: 5.5em" id="appendix-E-1.10">
-          <p id="appendix-E-1.10.1"><a href="#yang-ietf-coreconf" class="internal xref">ietf-coreconf YANG module</a><a href="#appendix-E-1.10.1" class="pilcrow">¶</a></p>
+<dt id="appendix-D-1.9">
+<a href="#fig-full-put" class="auto internal xref">Figure 5</a>:</dt>
+        <dd style="margin-left: 5.5em" id="appendix-D-1.10">
+          <p id="appendix-D-1.10.1"><a href="#fig-full-put" class="internal xref">Generic format of full datastore PUT interchange</a><a href="#appendix-D-1.10.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="appendix-E-1.11">
-<a href="#yang-ietf-coreconf-sid" class="auto internal xref">Figure 15</a>:</dt>
-        <dd style="margin-left: 5.5em" id="appendix-E-1.12">
-          <p id="appendix-E-1.12.1"><a href="#yang-ietf-coreconf-sid" class="internal xref">ietf-coreconf SID file</a><a href="#appendix-E-1.12.1" class="pilcrow">¶</a></p>
+<dt id="appendix-D-1.11">
+<a href="#fig-full-delete" class="auto internal xref">Figure 6</a>:</dt>
+        <dd style="margin-left: 5.5em" id="appendix-D-1.12">
+          <p id="appendix-D-1.12.1"><a href="#fig-full-delete" class="internal xref">Generic format of full datastore DELETE interchange</a><a href="#appendix-D-1.12.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-D-1.13">
+<a href="#fig-es-get" class="auto internal xref">Figure 7</a>:</dt>
+        <dd style="margin-left: 5.5em" id="appendix-D-1.14">
+          <p id="appendix-D-1.14.1"><a href="#fig-es-get" class="internal xref">Generic format of event-stream GET interchange</a><a href="#appendix-D-1.14.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-D-1.15">
+<a href="#fig-es-fetch" class="auto internal xref">Figure 8</a>:</dt>
+        <dd style="margin-left: 5.5em" id="appendix-D-1.16">
+          <p id="appendix-D-1.16.1"><a href="#fig-es-fetch" class="internal xref">Generic format of event-stream FETCH interchange</a><a href="#appendix-D-1.16.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-D-1.17">
+<a href="#fig-rpc-action-post" class="auto internal xref">Figure 9</a>:</dt>
+        <dd style="margin-left: 5.5em" id="appendix-D-1.18">
+          <p id="appendix-D-1.18.1"><a href="#fig-rpc-action-post" class="internal xref">Generic format of RPC and action POST interchange</a><a href="#appendix-D-1.18.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-D-1.19">
+<a href="#discovery-ex-ds" class="auto internal xref">Figure 10</a>:</dt>
+        <dd style="margin-left: 5.5em" id="appendix-D-1.20">
+          <p id="appendix-D-1.20.1"><a href="#discovery-ex-ds" class="internal xref">Discovery Example: Data Store</a><a href="#appendix-D-1.20.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-D-1.21">
+<a href="#discovery-ex-es" class="auto internal xref">Figure 11</a>:</dt>
+        <dd style="margin-left: 5.5em" id="appendix-D-1.22">
+          <p id="appendix-D-1.22.1"><a href="#discovery-ex-es" class="internal xref">Discovery Example: Event Stream</a><a href="#appendix-D-1.22.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-D-1.23">
+<a href="#yang-ietf-coreconf" class="auto internal xref">Figure 12</a>:</dt>
+        <dd style="margin-left: 5.5em" id="appendix-D-1.24">
+          <p id="appendix-D-1.24.1"><a href="#yang-ietf-coreconf" class="internal xref">ietf-coreconf YANG module</a><a href="#appendix-D-1.24.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-D-1.25">
+<a href="#yang-ietf-coreconf-sid" class="auto internal xref">Figure 13</a>:</dt>
+        <dd style="margin-left: 5.5em" id="appendix-D-1.26">
+          <p id="appendix-D-1.26.1"><a href="#yang-ietf-coreconf-sid" class="internal xref">ietf-coreconf SID file</a><a href="#appendix-D-1.26.1" class="pilcrow">¶</a></p>
 </dd>
       <dd class="break"></dd>
 </dl>
 </section>
 </div>
 <div id="list-of-tables">
-<section id="appendix-F">
+<section id="appendix-E">
       <h2 id="name-list-of-tables">
 <a href="#name-list-of-tables" class="section-name selfRef">List of Tables</a>
       </h2>
-<span class="break"></span><dl class="dlCompact dlParallel" id="appendix-F-1">
-        <dt id="appendix-F-1.1">
+<span class="break"></span><dl class="dlCompact dlParallel" id="appendix-E-1">
+        <dt id="appendix-E-1.1">
 <a href="#tbl-mt-uses" class="auto internal xref">Table 1</a>:</dt>
-        <dd style="margin-left: 5.5em" id="appendix-F-1.2">
-          <p id="appendix-F-1.2.1"><a href="#tbl-mt-uses" class="internal xref">Summary of Media-Type Usages</a><a href="#appendix-F-1.2.1" class="pilcrow">¶</a></p>
+        <dd style="margin-left: 5.5em" id="appendix-E-1.2">
+          <p id="appendix-E-1.2.1"><a href="#tbl-mt-uses" class="internal xref">Summary of Media-Type Usages</a><a href="#appendix-E-1.2.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="appendix-F-1.3">
+<dt id="appendix-E-1.3">
 <a href="#tbl-ud" class="auto internal xref">Table 2</a>:</dt>
-        <dd style="margin-left: 5.5em" id="appendix-F-1.4">
-          <p id="appendix-F-1.4.1"><a href="#tbl-ud" class="internal xref">Characteristics of the Unified Datastore</a><a href="#appendix-F-1.4.1" class="pilcrow">¶</a></p>
+        <dd style="margin-left: 5.5em" id="appendix-E-1.4">
+          <p id="appendix-E-1.4.1"><a href="#tbl-ud" class="internal xref">Characteristics of the Unified Datastore</a><a href="#appendix-E-1.4.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="appendix-F-1.5">
+<dt id="appendix-E-1.5">
 <a href="#tbl-resources" class="auto internal xref">Table 3</a>:</dt>
-        <dd style="margin-left: 5.5em" id="appendix-F-1.6">
-          <p id="appendix-F-1.6.1"><a href="#tbl-resources" class="internal xref">Resources, example paths, and resource types (rt)</a><a href="#appendix-F-1.6.1" class="pilcrow">¶</a></p>
+        <dd style="margin-left: 5.5em" id="appendix-E-1.6">
+          <p id="appendix-E-1.6.1"><a href="#tbl-resources" class="internal xref">Resources, example paths, and resource types (rt)</a><a href="#appendix-E-1.6.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="appendix-F-1.7">
+<dt id="appendix-E-1.7">
 <a href="#tbl-methods" class="auto internal xref">Table 4</a>:</dt>
-        <dd style="margin-left: 5.5em" id="appendix-F-1.8">
-          <p id="appendix-F-1.8.1"><a href="#tbl-methods" class="internal xref">CoAP Methods in CORECONF</a><a href="#appendix-F-1.8.1" class="pilcrow">¶</a></p>
+        <dd style="margin-left: 5.5em" id="appendix-E-1.8">
+          <p id="appendix-E-1.8.1"><a href="#tbl-methods" class="internal xref">CoAP Methods in CORECONF</a><a href="#appendix-E-1.8.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="appendix-F-1.9">
+<dt id="appendix-E-1.9">
 <a href="#tbl-query-fetch" class="auto internal xref">Table 5</a>:</dt>
-        <dd style="margin-left: 5.5em" id="appendix-F-1.10">
-          <p id="appendix-F-1.10.1"><a href="#tbl-query-fetch" class="internal xref">Query Parameters for FETCH</a><a href="#appendix-F-1.10.1" class="pilcrow">¶</a></p>
+        <dd style="margin-left: 5.5em" id="appendix-E-1.10">
+          <p id="appendix-E-1.10.1"><a href="#tbl-query-fetch" class="internal xref">Query Parameters for FETCH</a><a href="#appendix-E-1.10.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="appendix-F-1.11">
+<dt id="appendix-E-1.11">
 <a href="#tbl-c-values" class="auto internal xref">Table 6</a>:</dt>
-        <dd style="margin-left: 5.5em" id="appendix-F-1.12">
-          <p id="appendix-F-1.12.1"><a href="#tbl-c-values" class="internal xref">Values for the 'c' query parameter</a><a href="#appendix-F-1.12.1" class="pilcrow">¶</a></p>
+        <dd style="margin-left: 5.5em" id="appendix-E-1.12">
+          <p id="appendix-E-1.12.1"><a href="#tbl-c-values" class="internal xref">Values for the 'c' query parameter</a><a href="#appendix-E-1.12.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="appendix-F-1.13">
+<dt id="appendix-E-1.13">
 <a href="#tbl-d-values" class="auto internal xref">Table 7</a>:</dt>
-        <dd style="margin-left: 5.5em" id="appendix-F-1.14">
-          <p id="appendix-F-1.14.1"><a href="#tbl-d-values" class="internal xref">Values for the 'd' query parameter</a><a href="#appendix-F-1.14.1" class="pilcrow">¶</a></p>
+        <dd style="margin-left: 5.5em" id="appendix-E-1.14">
+          <p id="appendix-E-1.14.1"><a href="#tbl-d-values" class="internal xref">Values for the 'd' query parameter</a><a href="#appendix-E-1.14.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="appendix-F-1.15">
+<dt id="appendix-E-1.15">
 <a href="#tbl-rt" class="auto internal xref">Table 8</a>:</dt>
-        <dd style="margin-left: 5.5em" id="appendix-F-1.16">
-          <p id="appendix-F-1.16.1"><a href="#tbl-rt" class="internal xref">Resource Types</a><a href="#appendix-F-1.16.1" class="pilcrow">¶</a></p>
+        <dd style="margin-left: 5.5em" id="appendix-E-1.16">
+          <p id="appendix-E-1.16.1"><a href="#tbl-rt" class="internal xref">Resource Types</a><a href="#appendix-E-1.16.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="appendix-F-1.17">
+<dt id="appendix-E-1.17">
 <a href="#tbl-ct" class="auto internal xref">Table 9</a>:</dt>
-        <dd style="margin-left: 5.5em" id="appendix-F-1.18">
-          <p id="appendix-F-1.18.1"><a href="#tbl-ct" class="internal xref">Content Formats</a><a href="#appendix-F-1.18.1" class="pilcrow">¶</a></p>
+        <dd style="margin-left: 5.5em" id="appendix-E-1.18">
+          <p id="appendix-E-1.18.1"><a href="#tbl-ct" class="internal xref">Content Formats</a><a href="#appendix-E-1.18.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
-<dt id="appendix-F-1.19">
+<dt id="appendix-E-1.19">
 <a href="#tbl-mt" class="auto internal xref">Table 10</a>:</dt>
-        <dd style="margin-left: 5.5em" id="appendix-F-1.20">
-          <p id="appendix-F-1.20.1"><a href="#tbl-mt" class="internal xref">Media Types</a><a href="#appendix-F-1.20.1" class="pilcrow">¶</a></p>
+        <dd style="margin-left: 5.5em" id="appendix-E-1.20">
+          <p id="appendix-E-1.20.1"><a href="#tbl-mt" class="internal xref">Media Types</a><a href="#appendix-E-1.20.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-E-1.21">
+<a href="#tbl-sid-interfaces" class="auto internal xref">Table 11</a>:</dt>
+        <dd style="margin-left: 5.5em" id="appendix-E-1.22">
+          <p id="appendix-E-1.22.1"><a href="#tbl-sid-interfaces" class="internal xref">tbl-sid-interfaces</a><a href="#appendix-E-1.22.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-E-1.23">
+<a href="#tbl-sid-system" class="auto internal xref">Table 12</a>:</dt>
+        <dd style="margin-left: 5.5em" id="appendix-E-1.24">
+          <p id="appendix-E-1.24.1"><a href="#tbl-sid-system" class="internal xref">tbl-sid-system</a><a href="#appendix-E-1.24.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-E-1.25">
+<a href="#tbl-sid-library" class="auto internal xref">Table 13</a>:</dt>
+        <dd style="margin-left: 5.5em" id="appendix-E-1.26">
+          <p id="appendix-E-1.26.1"><a href="#tbl-sid-library" class="internal xref">tbl-sid-library</a><a href="#appendix-E-1.26.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-E-1.27">
+<a href="#tbl-sid-coreconf" class="auto internal xref">Table 14</a>:</dt>
+        <dd style="margin-left: 5.5em" id="appendix-E-1.28">
+          <p id="appendix-E-1.28.1"><a href="#tbl-sid-coreconf" class="internal xref">tbl-sid-coreconf</a><a href="#appendix-E-1.28.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-E-1.29">
+<a href="#tbl-sid-example-ops" class="auto internal xref">Table 15</a>:</dt>
+        <dd style="margin-left: 5.5em" id="appendix-E-1.30">
+          <p id="appendix-E-1.30.1"><a href="#tbl-sid-example-ops" class="internal xref">tbl-sid-example-ops</a><a href="#appendix-E-1.30.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-E-1.31">
+<a href="#tbl-sid-example-server-farm" class="auto internal xref">Table 16</a>:</dt>
+        <dd style="margin-left: 5.5em" id="appendix-E-1.32">
+          <p id="appendix-E-1.32.1"><a href="#tbl-sid-example-server-farm" class="internal xref">tbl-sid-example-server-farm</a><a href="#appendix-E-1.32.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+<dt id="appendix-E-1.33">
+<a href="#tbl-sid-example-port" class="auto internal xref">Table 17</a>:</dt>
+        <dd style="margin-left: 5.5em" id="appendix-E-1.34">
+          <p id="appendix-E-1.34.1"><a href="#tbl-sid-example-port" class="internal xref">tbl-sid-example-port</a><a href="#appendix-E-1.34.1" class="pilcrow">¶</a></p>
 </dd>
       <dd class="break"></dd>
 </dl>
 </section>
 </div>
 <div id="acknowledgments">
-<section id="appendix-G">
+<section id="appendix-F">
       <h2 id="name-acknowledgments">
 <a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
       </h2>
-<p id="appendix-G-1">We are very grateful to <span class="contact-name">Bert Greevenbosch</span> who was one of the original authors
-of the CORECONF specification.<a href="#appendix-G-1" class="pilcrow">¶</a></p>
-<p id="appendix-G-2"><span class="contact-name">Mehmet Ersue</span> and <span class="contact-name">Bert Wijnen</span> explained the encoding aspects of PDUs transported
+<p id="appendix-F-1">We are very grateful to <span class="contact-name">Bert Greevenbosch</span> who was one of the original authors
+of the CORECONF specification.<a href="#appendix-F-1" class="pilcrow">¶</a></p>
+<p id="appendix-F-2"><span class="contact-name">Mehmet Ersue</span> and <span class="contact-name">Bert Wijnen</span> explained the encoding aspects of PDUs transported
 under SNMP.
 <span class="contact-name">Koen Zandberg</span>'s implementation input motivated massively simplifying
-(and fixing) the URI construction for GET/PUT/POST requests.<a href="#appendix-G-2" class="pilcrow">¶</a></p>
-<p id="appendix-G-3">The specification has further benefited from comments (alphabetical order) by
+(and fixing) the URI construction for GET/PUT/POST requests.<a href="#appendix-F-2" class="pilcrow">¶</a></p>
+<p id="appendix-F-3"><span class="contact-name">Vojtěch Vilímek</span> reviewed the document in depth in 2026. He contributed
+the CoAP diagnostic notation of the examples, the complete Media-Type table
+and the event stream messages without notifications, and raised many of the
+issues addressed in that period, among them the consistent use of SIDs in
+the examples, error handling in event streams, the empty RPC output, and
+data node discovery.<a href="#appendix-F-3" class="pilcrow">¶</a></p>
+<p id="appendix-F-4">The specification has further benefited from comments (alphabetical order) by
 <span class="contact-name">Rodney Cummings</span>,
 <span class="contact-name">Dee Denteneer</span>,
 <span class="contact-name">Esko Dijk</span>,
@@ -4670,13 +4712,12 @@ under SNMP.
 <span class="contact-name">Zach Shelby</span>,
 <span class="contact-name">Hannes Tschofenig</span>,
 <span class="contact-name">Michael Verschoor</span>,
-<span class="contact-name">Vojtech Vilimek</span>,
 and
-<span class="contact-name">Thomas Watteyne</span>.<a href="#appendix-G-3" class="pilcrow">¶</a></p>
+<span class="contact-name">Thomas Watteyne</span>.<a href="#appendix-F-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="contributors">
-<section id="appendix-H">
+<section id="appendix-G">
       <h2 id="name-contributors">
 <a href="#name-contributors" class="section-name selfRef">Contributors</a>
       </h2>
@@ -4691,7 +4732,7 @@ and
 </section>
 </div>
 <div id="authors-addresses">
-<section id="appendix-I">
+<section id="appendix-H">
       <h2 id="name-authors-addresses">
 <a href="#name-authors-addresses" class="section-name selfRef">Authors' Addresses</a>
       </h2>

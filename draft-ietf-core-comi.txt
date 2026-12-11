@@ -5,14 +5,14 @@
 CoRE                                                   M. Veillette, Ed.
 Internet-Draft                                   Trilliant Networks Inc.
 Intended status: Standards Track                    P. van der Stok, Ed.
-Expires: 6 May 2027                                           consultant
+Expires: 14 June 2027                                         consultant
                                                            A. Pelov, Ed.
                                                           IMT Atlantique
                                                               A. Bierman
                                                                YumaWorks
                                                          C. Bormann, Ed.
                                                   Universität Bremen TZI
-                                                         2 November 2026
+                                                        11 December 2026
 
 
                   CoAP Management Interface (CORECONF)
@@ -23,7 +23,7 @@ Abstract
    This document describes a network management interface for
    constrained devices and networks, called CoAP Management Interface
    (CORECONF).  The Constrained Application Protocol (CoAP) is used to
-   access datastore and data node resources specified in YANG, or SMIv2
+   access a datastore and its data nodes specified in YANG, or SMIv2
    converted to YANG.  CORECONF uses the YANG to CBOR mapping and
    converts YANG identifier strings to numeric identifiers for payload
    size reduction.  CORECONF extends the set of YANG based protocols,
@@ -53,9 +53,9 @@ About This Document
 
 
 
-Veillette, et al.          Expires 6 May 2027                   [Page 1]
+Veillette, et al.         Expires 14 June 2027                  [Page 1]
 
-Internet-Draft                  CORECONF                   November 2026
+Internet-Draft                  CORECONF                   December 2026
 
 
 Status of This Memo
@@ -73,7 +73,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 6 May 2027.
+   This Internet-Draft will expire on 14 June 2027.
 
 Copyright Notice
 
@@ -109,9 +109,9 @@ Table of Contents
 
 
 
-Veillette, et al.          Expires 6 May 2027                   [Page 2]
+Veillette, et al.         Expires 14 June 2027                  [Page 2]
 
-Internet-Draft                  CORECONF                   November 2026
+Internet-Draft                  CORECONF                   December 2026
 
 
        3.1.3.  FETCH . . . . . . . . . . . . . . . . . . . . . . . .  15
@@ -123,18 +123,17 @@ Internet-Draft                  CORECONF                   November 2026
        3.3.1.  Full datastore examples . . . . . . . . . . . . . . .  20
      3.4.  Event stream  . . . . . . . . . . . . . . . . . . . . . .  21
        3.4.1.  Filtering Notifications . . . . . . . . . . . . . . .  22
-       3.4.2.  Notify Examples . . . . . . . . . . . . . . . . . . .  23
-     3.5.  RPC and Action statements . . . . . . . . . . . . . . . .  25
+       3.4.2.  Notify Examples . . . . . . . . . . . . . . . . . . .  22
+     3.5.  RPC and Action statements . . . . . . . . . . . . . . . .  24
        3.5.1.  RPC Example . . . . . . . . . . . . . . . . . . . . .  25
-       3.5.2.  Action Example  . . . . . . . . . . . . . . . . . . .  27
+       3.5.2.  Action Example  . . . . . . . . . . . . . . . . . . .  26
        3.5.3.  Invocation without input  . . . . . . . . . . . . . .  28
    4.  Use of Block-wise Transfers . . . . . . . . . . . . . . . . .  29
    5.  Application Discovery . . . . . . . . . . . . . . . . . . . .  30
      5.1.  YANG library  . . . . . . . . . . . . . . . . . . . . . .  30
-     5.2.  Resource Discovery  . . . . . . . . . . . . . . . . . . .  30
+     5.2.  Resource Discovery  . . . . . . . . . . . . . . . . . . .  31
        5.2.1.  Datastore Resource Discovery  . . . . . . . . . . . .  31
-       5.2.2.  Data node Resource Discovery  . . . . . . . . . . . .  31
-       5.2.3.  Event stream Resource Discovery . . . . . . . . . . .  32
+       5.2.2.  Event stream Resource Discovery . . . . . . . . . . .  32
    6.  Error Handling  . . . . . . . . . . . . . . . . . . . . . . .  32
    7.  Security Considerations . . . . . . . . . . . . . . . . . . .  36
    8.  IANA Considerations . . . . . . . . . . . . . . . . . . . . .  37
@@ -150,11 +149,10 @@ Internet-Draft                  CORECONF                   November 2026
    Appendix A.  ietf-coreconf YANG module  . . . . . . . . . . . . .  43
    Appendix B.  ietf-coreconf .sid file  . . . . . . . . . . . . . .  49
    Appendix C.  SIDs used in the examples  . . . . . . . . . . . . .  53
-   Appendix D.  Open Issues  . . . . . . . . . . . . . . . . . . . .  57
-   List of Figures . . . . . . . . . . . . . . . . . . . . . . . . .  58
+   List of Figures . . . . . . . . . . . . . . . . . . . . . . . . .  57
    List of Tables  . . . . . . . . . . . . . . . . . . . . . . . . .  58
    Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  58
-   Contributors  . . . . . . . . . . . . . . . . . . . . . . . . . .  58
+   Contributors  . . . . . . . . . . . . . . . . . . . . . . . . . .  59
    Authors' Addresses  . . . . . . . . . . . . . . . . . . . . . . .  59
 
 
@@ -165,9 +163,11 @@ Internet-Draft                  CORECONF                   November 2026
 
 
 
-Veillette, et al.          Expires 6 May 2027                   [Page 3]
+
+
+Veillette, et al.         Expires 14 June 2027                  [Page 3]
 
-Internet-Draft                  CORECONF                   November 2026
+Internet-Draft                  CORECONF                   December 2026
 
 
 1.  Introduction
@@ -195,8 +195,8 @@ Internet-Draft                  CORECONF                   November 2026
    editing transaction, where NETCONF needs multiple round trips.
 
    To promote small messages, CORECONF uses a YANG to CBOR mapping
-   [RFC9254] and numeric identifiers [RFC9595] to minimize CBOR payloads
-   and URI length.
+   [RFC9254] and numeric identifiers [RFC9595] to minimize CBOR
+   payloads.
 
 1.1.  Terminology
 
@@ -216,17 +216,15 @@ Internet-Draft                  CORECONF                   November 2026
 
    The following terms are defined in this document:
 
-   data node resource:  a CoAP resource that models a YANG data node.
-
-
-
-
-Veillette, et al.          Expires 6 May 2027                   [Page 4]
-
-Internet-Draft                  CORECONF                   November 2026
-
-
    datastore resource:  a CoAP resource that models a YANG datastore.
+
+
+
+
+Veillette, et al.         Expires 14 June 2027                  [Page 4]
+
+Internet-Draft                  CORECONF                   December 2026
+
 
    event stream resource:  a CoAP resource used by clients to observe
       YANG notifications.
@@ -270,23 +268,19 @@ Internet-Draft                  CORECONF                   November 2026
    Diagnostic notation (defined in Section 8 of [RFC8949] and Appendix G
    of [RFC8610]), which can be automatically converted to CBOR.
 
-
-
-
-
-
-
-
-Veillette, et al.          Expires 6 May 2027                   [Page 5]
-
-Internet-Draft                  CORECONF                   November 2026
-
-
    The examples in this document use the YANG modules defined in
    [RFC7317] and [RFC8343] where these contain the necessary nodes, and
    purpose-written modules where they do not.  The SIDs appearing in the
    examples are illustrative; the SIDs actually assigned to the module
    defined by this document are given in Appendix B.
+
+
+
+
+Veillette, et al.         Expires 14 June 2027                  [Page 5]
+
+Internet-Draft                  CORECONF                   December 2026
+
 
 2.  CORECONF Architecture
 
@@ -331,18 +325,19 @@ Internet-Draft                  CORECONF                   November 2026
       tables".  There is an algorithm to translate SMIv2 specifications
       to YANG specifications.
 
-
-
-Veillette, et al.          Expires 6 May 2027                   [Page 6]
-
-Internet-Draft                  CORECONF                   November 2026
-
-
    (3) CoAP request/response messages:  The CORECONF client sends
       request messages to and receives response messages from the
       CORECONF server.
 
    (4) Request, Indication, Response, Confirm:  Processes performed by
+
+
+
+Veillette, et al.         Expires 14 June 2027                  [Page 6]
+
+Internet-Draft                  CORECONF                   December 2026
+
+
       the CORECONF clients and servers.
 
    (5) Datastore:  A resource used to access configuration data, state
@@ -386,19 +381,18 @@ Internet-Draft                  CORECONF                   November 2026
       before, after) and the "point" query parameter which are supported
       by RESTCONF.
 
-
-
-
-Veillette, et al.          Expires 6 May 2027                   [Page 7]
-
-Internet-Draft                  CORECONF                   November 2026
-
-
    *  CORECONF does not support the "start-time" and "stop-time" query
       parameters to retrieve past notifications.
 
    Other CoAP transports (such as CoAP over TCP or WebSockets [RFC8323])
    are out of scope for this document.
+
+
+
+Veillette, et al.         Expires 14 June 2027                  [Page 7]
+
+Internet-Draft                  CORECONF                   December 2026
+
 
 2.1.2.  Differences due to the use of CBOR
 
@@ -423,9 +417,9 @@ Internet-Draft                  CORECONF                   November 2026
    data node identifier (i.e., a SID) and, for data nodes within
    list(s), the keys used to index within these list(s).
 
-   In CORECONF, instance-identifiers are carried in the payload of FETCH
-   and PATCH requests.  They are encoded in CBOR based on the rules
-   defined in Section 6.13.1 of [RFC9254].
+   In CORECONF, instance-identifiers are carried in the payload of
+   FETCH, iPATCH and POST requests.  They are encoded in CBOR based on
+   the rules defined in Section 6.13.1 of [RFC9254].
 
 2.3.  Media-Types
 
@@ -442,19 +436,20 @@ Internet-Draft                  CORECONF                   November 2026
       FORMAT: CBOR sequence of instance-identifiers
 
       The message payload of Media-Type 'application/yang-
-
-
-
-Veillette, et al.          Expires 6 May 2027                   [Page 8]
-
-Internet-Draft                  CORECONF                   November 2026
-
-
       identifiers+cbor-seq' is encoded using a CBOR sequence.  Each item
       of this CBOR sequence contains an instance-identifier encoded as
       defined in Section 6.13.1 of [RFC9254].
 
    application/yang-instances+cbor-seq:  This Media-Type represents a
+
+
+
+
+Veillette, et al.         Expires 14 June 2027                  [Page 8]
+
+Internet-Draft                  CORECONF                   December 2026
+
+
       CBOR YANG document containing a list of data node instances.  Each
       data node instance is identified by its associated instance-
       identifier.
@@ -496,21 +491,20 @@ Internet-Draft                  CORECONF                   November 2026
    is defined in [RFC9254] and is used for the datastore as a whole
    (Section 3.3):
 
-
-
-
-
-
-Veillette, et al.          Expires 6 May 2027                   [Page 9]
-
-Internet-Draft                  CORECONF                   November 2026
-
-
    {
      1721 : {                      / Clock (SID 1721) /
        2: "2016-10-26T12:16:31Z"   / current-datetime (SID 1723) /
      }
    }
+
+
+
+
+
+Veillette, et al.         Expires 14 June 2027                  [Page 9]
+
+Internet-Draft                  CORECONF                   December 2026
+
 
    A leaf and a list entry identified in application/yang-
    identifiers+cbor-seq.  The two items of the CBOR sequence are
@@ -554,25 +548,20 @@ Internet-Draft                  CORECONF                   November 2026
    +---------------+-----------+---------------------------------------+
    | PUT request   | datastore | application/yang-                     |
    |               |           | data+cbor; id=sid                     |
-
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 10]
-
-Internet-Draft                  CORECONF                   November 2026
-
-
    +---------------+-----------+---------------------------------------+
    | PUT response  | datastore | N/A                                   |
-   +---------------+-----------+---------------------------------------+
-   | POST request  | datastore | application/yang-                     |
-   |               |           | data+cbor; id=sid                     |
-   +---------------+-----------+---------------------------------------+
-   | POST response | datastore | N/A                                   |
    +---------------+-----------+---------------------------------------+
    | DELETE        | datastore | N/A                                   |
    | request       |           |                                       |
    +---------------+-----------+---------------------------------------+
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 10]
+
+Internet-Draft                  CORECONF                   December 2026
+
+
    | DELETE        | datastore | N/A                                   |
    | response      |           |                                       |
    +---------------+-----------+---------------------------------------+
@@ -588,11 +577,11 @@ Internet-Draft                  CORECONF                   November 2026
    | FETCH         | event     | application/yang-                     |
    | response      | stream    | instances+cbor-seq                    |
    +---------------+-----------+---------------------------------------+
-   | POST request  | rpc,      | application/yang-                     |
-   |               | action    | instances+cbor-seq                    |
+   | POST request  | datastore | application/yang-                     |
+   | (RPC, action) |           | instances+cbor-seq                    |
    +---------------+-----------+---------------------------------------+
-   | POST response | rpc,      | application/yang-                     |
-   |               | action    | instances+cbor-seq                    |
+   | POST response | datastore | application/yang-                     |
+   | (RPC, action) |           | instances+cbor-seq                    |
    +---------------+-----------+---------------------------------------+
    | any error     | any       | application/yang-                     |
    | response      |           | data+cbor; id=sid                     |
@@ -602,6 +591,15 @@ Internet-Draft                  CORECONF                   November 2026
 
    No Media-Type (N/A) is used if the method request or response does
    not carry a payload.
+
+   A CORECONF client MUST include a Content-Format Option in every
+   request that carries a payload, indicating the Media-Type given in
+   Table 1.  Section 5.5.1 of [RFC7252] lets a recipient infer a missing
+   Content-Format from the application context or from the payload; a
+   CORECONF server does neither.  It MUST respond with 4.15 (Unsupported
+   Content-Format) to a request that carries a payload without a
+   Content-Format Option, or with a Content-Format other than the one
+   given in Table 1 for that method and resource.
 
 2.4.  Unified datastore
 
@@ -613,9 +611,11 @@ Internet-Draft                  CORECONF                   November 2026
 
 
 
-Veillette, et al.          Expires 6 May 2027                  [Page 11]
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 11]
 
-Internet-Draft                  CORECONF                   November 2026
+Internet-Draft                  CORECONF                   December 2026
 
 
    More complex datastore models such as the Network Management
@@ -655,7 +655,24 @@ Internet-Draft                  CORECONF                   November 2026
    implementers to select (see Section 5).
 
    YANG data node instances are accessible by performing FETCH and
-   iPATCH operations on the datastore resource.
+   iPATCH operations on the datastore resource.  CORECONF does not
+   define a CoAP resource for each data node, and SIDs do not appear in
+   URIs: a data node instance is addressed by its instance-identifier,
+   carried in the payload of a request to the datastore resource.  URIs
+   locate resources; which data nodes a server implements is described
+   by the YANG library (Section 5.1).  Discovering data nodes through
+   links that carry more metadata than a URI is out of scope of this
+   document.
+
+
+
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 12]
+
+Internet-Draft                  CORECONF                   December 2026
+
 
    CORECONF also supports event stream resources used to observe
    notification instances.  Event stream resources can be discovered
@@ -663,16 +680,6 @@ Internet-Draft                  CORECONF                   November 2026
 
    The description of the CORECONF management interface is shown in the
    table below:
-
-
-
-
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 12]
-
-Internet-Draft                  CORECONF                   November 2026
-
 
    +===============================+==============+===========+
    | CoAP resource                 | Example path | rt        |
@@ -715,20 +722,15 @@ Internet-Draft                  CORECONF                   November 2026
    One or more data nodes can be retrieved by the client.  The operation
    is mapped to the FETCH method defined in Section 2 of [RFC8132].
 
-   There are two additional query parameters for the FETCH method:
 
 
 
-
-
-
-
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 13]
+Veillette, et al.         Expires 14 June 2027                 [Page 13]
 
-Internet-Draft                  CORECONF                   November 2026
+Internet-Draft                  CORECONF                   December 2026
 
+
+   There are two additional query parameters for the FETCH method:
 
    +==================+=============================================+
    | query parameters | Description                                 |
@@ -760,9 +762,9 @@ Internet-Draft                  CORECONF                   November 2026
 
              Table 6: Values for the 'c' query parameter
 
-   This option is only allowed for GET and FETCH methods on datastore
-   and data node resources.  A 4.02 (Bad Option) error is returned if
-   used for other methods or resource types.
+   This option is only allowed for GET and FETCH methods on the
+   datastore resource.  A 4.02 (Bad Option) error is returned if used
+   for other methods or resource types.
 
    If this query parameter is not present, the default value is "a" (the
    quotes are added for readability, but they are not part of the
@@ -779,11 +781,9 @@ Internet-Draft                  CORECONF                   November 2026
 
 
 
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 14]
+Veillette, et al.         Expires 14 June 2027                 [Page 14]
 
-Internet-Draft                  CORECONF                   November 2026
+Internet-Draft                  CORECONF                   December 2026
 
 
    +=======+======================================================+
@@ -804,9 +804,9 @@ Internet-Draft                  CORECONF                   November 2026
    the leaf.
 
    If the target of a GET or FETCH method is a data node that represents
-   a container or list that has child resources with default values, and
-   these have not been given a value yet, the server MUST NOT return the
-   child resource if d=t, and MUST return the child resource if d=a.
+   a container or list that has descendant data nodes with default
+   values, and these have not been given a value yet, the server MUST
+   NOT return those data nodes if d=t, and MUST return them if d=a.
 
    If this query parameter is not present, the default value is "t" (the
    quotes are added for readability, but they are not part of the
@@ -827,19 +827,19 @@ Internet-Draft                  CORECONF                   November 2026
    the FETCH response SHOULD be elided, only the SID is provided.  That
    means that the client is responsible for remembering the full
    instance-identifiers in its request since no key values will be in
-   the response.  This approach may also help reduce implementation
-   complexity since the format of each entry within the CBOR sequence of
-   the FETCH response is identical to the format of the corresponding
-   GET response.
+   the response.
 
 
 
 
 
 
-Veillette, et al.          Expires 6 May 2027                  [Page 15]
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 15]
 
-Internet-Draft                  CORECONF                   November 2026
+Internet-Draft                  CORECONF                   December 2026
 
 
    FETCH <datastore resource>  / Request /
@@ -893,9 +893,9 @@ Internet-Draft                  CORECONF                   November 2026
 
 
 
-Veillette, et al.          Expires 6 May 2027                  [Page 16]
+Veillette, et al.         Expires 14 June 2027                 [Page 16]
 
-Internet-Draft                  CORECONF                   November 2026
+Internet-Draft                  CORECONF                   December 2026
 
 
 3.2.1.  Data Ordering
@@ -907,9 +907,10 @@ Internet-Draft                  CORECONF                   November 2026
 
 3.2.2.  POST
 
-   The CoAP POST operation is used in CORECONF for the invocation of
-   "ACTION" and "RPC" resources.  Refer to Section 3.5 for details on
-   "ACTION" and "RPC" resources.
+   The CoAP POST method is used in CORECONF only to invoke an RPC or
+   action, with a request sent to the datastore resource.  Refer to
+   Section 3.5 for details.  POST is not used to create a datastore: PUT
+   creates or replaces a whole datastore (Section 3.3).
 
 3.2.3.  iPATCH
 
@@ -948,10 +949,9 @@ Internet-Draft                  CORECONF                   November 2026
 
 
 
-
-Veillette, et al.          Expires 6 May 2027                  [Page 17]
+Veillette, et al.         Expires 14 June 2027                 [Page 17]
 
-Internet-Draft                  CORECONF                   November 2026
+Internet-Draft                  CORECONF                   December 2026
 
 
    A successful iPATCH request is answered with 2.04 (Changed),
@@ -1005,9 +1005,9 @@ Internet-Draft                  CORECONF                   November 2026
 
 
 
-Veillette, et al.          Expires 6 May 2027                  [Page 18]
+Veillette, et al.         Expires 14 June 2027                 [Page 18]
 
-Internet-Draft                  CORECONF                   November 2026
+Internet-Draft                  CORECONF                   December 2026
 
 
    iPATCH /c
@@ -1036,8 +1036,10 @@ Internet-Draft                  CORECONF                   November 2026
 
 3.3.  Full datastore access
 
-   The methods GET, PUT, POST, and DELETE can be used to request,
-   replace, create, and delete a whole datastore respectively.
+   The methods GET, PUT, and DELETE can be used to request, create or
+   replace, and delete a whole datastore respectively.  A PUT that
+   creates the datastore is answered with 2.01 (Created), and one that
+   replaces it with 2.04 (Changed) (Section 5.8.3 of [RFC7252]).
 
    GET <datastore resource>
 
@@ -1059,31 +1061,20 @@ Internet-Draft                  CORECONF                   November 2026
 
 
 
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 19]
+Veillette, et al.         Expires 14 June 2027                 [Page 19]
 
-Internet-Draft                  CORECONF                   November 2026
+Internet-Draft                  CORECONF                   December 2026
 
-
-   POST <datastore resource>
-   Content-Format: 140 (application/yang-data+cbor; id=sid)
-
-   /  CBOR map of SID, instance-value /
-
-   2.01 Created
-
-        Figure 6: Generic format of full datastore POST interchange
 
    DELETE <datastore resource>
 
    2.02 Deleted
 
-       Figure 7: Generic format of full datastore DELETE interchange
+       Figure 6: Generic format of full datastore DELETE interchange
 
    The content of the CBOR map represents the complete datastore of the
    server at the GET indication or after a successful processing of a
-   PUT or POST request.
+   PUT request.
 
 3.3.1.  Full datastore examples
 
@@ -1094,33 +1085,6 @@ Internet-Draft                  CORECONF                   November 2026
    list (SID 1533) with one instance and the 'clock' container (SID
    1721).  After invocation of GET, a CBOR map with data nodes from
    these two modules is returned:
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 20]
-
-Internet-Draft                  CORECONF                   November 2026
-
 
    GET /c
 
@@ -1144,11 +1108,25 @@ Internet-Draft                  CORECONF                   November 2026
      ]
    }
 
+
+
+
+
+
+
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 20]
+
+Internet-Draft                  CORECONF                   December 2026
+
+
 3.4.  Event stream
 
    Event notification is an essential function for the management of
    servers.  CORECONF allows notifications specified in YANG
-   Section 7.16 of [RFC7950] to be reported to a list of clients.  The
+   (Section 7.16 of [RFC7950]) to be reported to a list of clients.  The
    path for the default event stream can be discovered as described in
    Section 3.  The server MAY support additional event stream resources
    to address different notification needs.
@@ -1171,13 +1149,6 @@ Internet-Draft                  CORECONF                   November 2026
    should make sure appropriate fragmentation is available - for example
    the one described in Section 4.
 
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 21]
-
-Internet-Draft                  CORECONF                   November 2026
-
-
    The format of notifications is a CBOR sequence, where each item in
    the sequence is a single notification as described in Section 4.2.1
    of [RFC9254].  (Accordingly, a message without any notification is an
@@ -1191,7 +1162,7 @@ Internet-Draft                  CORECONF                   November 2026
 
    / CBOR sequence of CBOR maps of instance-identifier, instance-value /
 
-          Figure 8: Generic format of event-stream GET interchange
+          Figure 7: Generic format of event-stream GET interchange
 
    The sequence of data node instances may contain identical items which
    have been generated at different times.
@@ -1199,6 +1170,14 @@ Internet-Draft                  CORECONF                   November 2026
    A CORECONF server that can no longer provide the notifications of a
    stream resource sends a notification with an appropriate error
    response code (4.xx or 5.xx) and removes the client from the list of
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 21]
+
+Internet-Draft                  CORECONF                   December 2026
+
+
    observers, as specified in Section 3.2 of [RFC7641].  An error that
    affects a single notification instance does not by itself terminate
    the stream.  A client that observes the termination reports the
@@ -1219,21 +1198,6 @@ Internet-Draft                  CORECONF                   November 2026
    FETCH operation can be performed with a request payload of type
    application/yang-identifiers+cbor-seq that indicates which subset.
 
-
-
-
-
-
-
-
-
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 22]
-
-Internet-Draft                  CORECONF                   November 2026
-
-
    FETCH <stream-resource>
    Observe: 0
    Content-Format: TBD2 (application/yang-identifiers+cbor-seq)
@@ -1245,16 +1209,30 @@ Internet-Draft                  CORECONF                   November 2026
 
    / CBOR sequence of CBOR maps of instance-identifier, instance-value /
 
-         Figure 9: Generic format of event-stream FETCH interchange
+         Figure 8: Generic format of event-stream FETCH interchange
 
    When filtering is not supported by a CORECONF server, the request
-   payload can be ignored: all event notifications are then reported
-   independently of the presence and content of the request payload.
+   payload can be ignored (its Content-Format is still checked, see
+   Section 2.3): all event notifications are then reported independently
+   of the presence and content of the request payload.
 
 3.4.2.  Notify Examples
 
    Let suppose the server generates the example-port-fault event as
    defined below.
+
+
+
+
+
+
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 22]
+
+Internet-Draft                  CORECONF                   December 2026
+
 
    module example-port {
      yang-version 1.1;
@@ -1274,21 +1252,9 @@ Internet-Draft                  CORECONF                   November 2026
    }
 
    In this example the default event stream resource path /s is an
-   example location discovered with a request similar to Figure 13.  By
+   example location discovered with a request similar to Figure 11.  By
    executing a GET with Observe 0 on the default event stream resource
    the client receives the following response:
-
-
-
-
-
-
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 23]
-
-Internet-Draft                  CORECONF                   November 2026
-
 
    GET /s
    Observe: 0
@@ -1316,6 +1282,14 @@ Internet-Draft                  CORECONF                   November 2026
 
    A client that wants to filter notifications can use a FETCH payload:
 
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 23]
+
+Internet-Draft                  CORECONF                   December 2026
+
+
    FETCH /s
    Observe: 0
    Content-Format: TBD2 (application/yang-identifiers+cbor-seq)
@@ -1339,13 +1313,6 @@ Internet-Draft                  CORECONF                   November 2026
      }
    }
 
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 24]
-
-Internet-Draft                  CORECONF                   November 2026
-
-
    Note that the notifications in this example are identical to the
    unfiltered example as they are all using identifier SID 60010 and
    this is included in the filter.
@@ -1354,7 +1321,8 @@ Internet-Draft                  CORECONF                   November 2026
 
    The YANG "action" and "RPC" statements specify the execution of a
    Remote Procedure Call (RPC) in the server.  It is invoked using a
-   POST method to an "Action" or "RPC" resource instance.
+   POST request to the datastore resource.  The payload identifies the
+   RPC by its SID, or the action by its instance-identifier.
 
    The request payload contains the values assigned to the input
    container when specified.  The response payload contains the values
@@ -1363,6 +1331,20 @@ Internet-Draft                  CORECONF                   November 2026
    Section 4.2.1 of [RFC9254].
 
    The returned success response code is 2.04 Changed.
+
+
+
+
+
+
+
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 24]
+
+Internet-Draft                  CORECONF                   December 2026
+
 
    POST <datastore resource>
    Content-Format: TBD3 (application/yang-instances+cbor-seq)
@@ -1374,33 +1356,12 @@ Internet-Draft                  CORECONF                   November 2026
 
    / CBOR sequence of CBOR maps of instance-identifier, instance-value /
 
-        Figure 10: Generic format of RPC and action POST interchange
+        Figure 9: Generic format of RPC and action POST interchange
 
 3.5.1.  RPC Example
 
    This example is based on Section 3.6.1 of [RFC8040], abbreviated and
    annotated with SIDs as follows:
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 25]
-
-Internet-Draft                  CORECONF                   November 2026
-
 
    module example-ops {
      yang-version 1.1;
@@ -1423,6 +1384,23 @@ Internet-Draft                  CORECONF                   November 2026
    }
 
    This example invokes the 'reboot' RPC (SID 61000).
+
+
+
+
+
+
+
+
+
+
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 25]
+
+Internet-Draft                  CORECONF                   December 2026
+
 
    POST /c
    Content-Format: TBD3 (application/yang-instances+cbor-seq)
@@ -1449,19 +1427,36 @@ Internet-Draft                  CORECONF                   November 2026
    (the SID of the RPC, or the instance-identifier of the action)
    identifies which invocation the response belongs to.
 
-
-
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 26]
-
-Internet-Draft                  CORECONF                   November 2026
-
-
 3.5.2.  Action Example
 
    The example is based on the YANG action "reset" as defined in
    Section 7.15.3 of [RFC7950] and annotated below with SIDs.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 26]
+
+Internet-Draft                  CORECONF                   December 2026
+
 
    module example-server-farm {
      yang-version 1.1;
@@ -1509,9 +1504,14 @@ Internet-Draft                  CORECONF                   November 2026
 
 
 
-Veillette, et al.          Expires 6 May 2027                  [Page 27]
+
+
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 27]
 
-Internet-Draft                  CORECONF                   November 2026
+Internet-Draft                  CORECONF                   December 2026
 
 
    POST /c
@@ -1565,9 +1565,9 @@ Internet-Draft                  CORECONF                   November 2026
 
 
 
-Veillette, et al.          Expires 6 May 2027                  [Page 28]
+Veillette, et al.         Expires 14 June 2027                 [Page 28]
 
-Internet-Draft                  CORECONF                   November 2026
+Internet-Draft                  CORECONF                   December 2026
 
 
      list server {                        // SID 60000
@@ -1621,9 +1621,9 @@ Internet-Draft                  CORECONF                   November 2026
 
 
 
-Veillette, et al.          Expires 6 May 2027                  [Page 29]
+Veillette, et al.         Expires 14 June 2027                 [Page 29]
 
-Internet-Draft                  CORECONF                   November 2026
+Internet-Draft                  CORECONF                   December 2026
 
 
    be advisable to use Indefinite-length CBOR arrays and maps, which are
@@ -1633,10 +1633,12 @@ Internet-Draft                  CORECONF                   November 2026
 
 5.  Application Discovery
 
-   Two application discovery mechanisms are supported by CORECONF, the
-   YANG library data model as defined by [I-D.ietf-core-yang-library]
-   and the CORE resource discovery [RFC6690].  Implementers may choose
-   to implement one or the other or both.
+   Two application discovery mechanisms are supported by CORECONF, and
+   they answer different questions.  CoRE resource discovery [RFC6690]
+   locates the CORECONF resources: the datastore and the event streams.
+   The YANG library data model [I-D.ietf-core-yang-library], read from
+   the datastore, describes which modules, and therefore which data
+   nodes, the server implements.
 
 5.1.  YANG library
 
@@ -1648,39 +1650,56 @@ Internet-Draft                  CORECONF                   November 2026
    be used to access them.  This module also contains the list of
    datastores implemented.
 
-   As described in [RFC6690], the location of the YANG library can be
-   found by sending a GET request to "/.well-known/core" including a
-   resource type (RT) parameter with the value "core.c.yl".  Upon
-   success, the return payload will contain the root resource of the
-   YANG library module.
+   The YANG library is not a separate CoAP resource.  When a server
+   implements [I-D.ietf-core-yang-library], its data is part of the
+   datastore, and a client retrieves it like any other data node: with a
+   FETCH request (Section 3.1.3) to the datastore resource for the SID
+   of the 'yang-library' container, as assigned in the .sid file of that
+   module.  A server that does not implement the YANG library returns
+   the CBOR undefined value for that SID.
 
-   The following example assumes that the SID of the YANG library is
-   2351 (kv after encoding as specified in Section 2.2) and that the
-   server uses /c as datastore resource path.
+   The following example assumes that the server uses /c as the
+   datastore resource path, and that the SID of the 'yang-library'
+   container is 2351.
 
-   GET /.well-known/core?rt=core.c.yl
 
-   RES: 2.05 Content
-   Content-Format: 40 (application/link-format)
-   </c/kv>;rt="core.c.yl"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 30]
+
+Internet-Draft                  CORECONF                   December 2026
+
+
+   FETCH /c
+   Content-Format: TBD2 (application/yang-identifiers+cbor-seq)
+
+   2351             / yang-library (SID 2351) /
+
+   2.05 Content
+   Content-Format: TBD3 (application/yang-instances+cbor-seq)
+
+   {
+     2351 : {       / yang-library (SID 2351) /
+       / ... /
+     }
+   }
 
 5.2.  Resource Discovery
 
-   As some CoAP interfaces and services might not support the YANG
-   library interface and still be interested to discover resources that
-   are available, implementations MAY choose to support discovery of all
-   available resources using "/.well-known/core" as defined by
-   [RFC6690].
-
-
-
-
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 30]
-
-Internet-Draft                  CORECONF                   November 2026
-
+   Implementations MAY choose to support discovery of all available
+   CORECONF resources using "/.well-known/core" as defined by [RFC6690].
 
 5.2.1.  Datastore Resource Discovery
 
@@ -1706,6 +1725,19 @@ Internet-Draft                  CORECONF                   November 2026
    The following example assumes that the server uses /c as datastore
    resource path.
 
+
+
+
+
+
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 31]
+
+Internet-Draft                  CORECONF                   December 2026
+
+
    GET /.well-known/core?rt=core.c.ds
 
    2.05 Content
@@ -1713,47 +1745,9 @@ Internet-Draft                  CORECONF                   November 2026
 
    </c>; rt="core.c.ds";ds=1029
 
-                  Figure 11: Discovery Example: Data Store
+                  Figure 10: Discovery Example: Data Store
 
-5.2.2.  Data node Resource Discovery
-
-   If implemented, the presence and location of (path to) each data node
-   implemented by the CORECONF server are discovered by sending a GET
-   request to "/.well-known/core" including a resource type (RT)
-   parameter with the value "core.c.dn".
-
-   Upon success, the return payload contains the SID assigned to each
-   data node and their location.
-
-   The example below shows the discovery of the presence and location of
-   data nodes.  Data nodes '/ietf-system:system-state/clock/boot-
-   datetime' (SID 1722) and '/ietf-system:system-state/clock/current-
-   datetime' (SID 1723) are returned.  The example assumes that the
-   server uses /c as datastore resource path.
-
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 31]
-
-Internet-Draft                  CORECONF                   November 2026
-
-
-   GET /.well-known/core?rt=core.c.dn
-
-   2.05 Content
-   Content-Format: 40 (application/link-format)
-
-   </c/a6>;rt="core.c.dn",
-   </c/a7>;rt="core.c.dn"
-
-                  Figure 12: Discovery Example: Data Node
-
-   Without additional filtering, the list of data nodes may become
-   prohibitively long.  If this is the case implementations SHOULD
-   support a way to obtain all links using multiple GET requests (for
-   example through some form of pagination).
-
-5.2.3.  Event stream Resource Discovery
+5.2.2.  Event stream Resource Discovery
 
    The presence and location of (path to) each event stream implemented
    by the CORECONF server are discovered by sending a GET request to
@@ -1772,7 +1766,7 @@ Internet-Draft                  CORECONF                   November 2026
    Content-Format:  40 (application/link-format)
    </s>;rt="core.c.es"
 
-                 Figure 13: Discovery Example: Event Stream
+                 Figure 11: Discovery Example: Event Stream
 
 6.  Error Handling
 
@@ -1786,34 +1780,35 @@ Internet-Draft                  CORECONF                   November 2026
    generated during the validation of the YANG data model constraints as
    described in Section 8 of [RFC7950].
 
-
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 32]
-
-Internet-Draft                  CORECONF                   November 2026
-
-
    The following list of common CoAP errors should be implemented by
    CORECONF servers.  This list is not exhaustive, other errors defined
    by CoAP and associated RFCs may be applicable.
 
+
+
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 32]
+
+Internet-Draft                  CORECONF                   December 2026
+
+
    *  Error 4.01 (Unauthorized) is returned by the CORECONF server when
       the CORECONF client is not authorized to perform the requested
-      action on the targeted resource (i.e., data node, datastore, rpc,
-      action or event stream).
+      action on the targeted resource (i.e., datastore or event stream),
+      or on a data node, RPC or action within the datastore.
 
    *  Error 4.02 (Bad Option) is returned by the CORECONF server when
       one or more CoAP options are unknown or malformed.
 
    *  Error 4.04 (Not Found) is returned by the CORECONF server when the
       CORECONF client is requesting a non-instantiated resource (i.e.,
-      data node, datastore, rpc, action or event stream).
+      datastore or event stream).
 
    *  Error 4.05 (Method Not Allowed) is returned by the CORECONF server
       when the CORECONF client is requesting a method not supported on
-      the targeted resource. (e.g., GET on an rpc, PUT or POST on a data
-      node with "config" set to false).
+      the targeted resource. (e.g., PUT on an event stream resource).
 
    *  Error 4.08 (Request Entity Incomplete) is returned by the CORECONF
       server if one or multiple blocks of a block transfer request is
@@ -1824,8 +1819,10 @@ Internet-Draft                  CORECONF                   November 2026
       more details.
 
    *  Error 4.15 (Unsupported Content-Format) is returned by the
-      CORECONF server when the Content-Format used in the request does
-      not match those specified in Section 2.3.
+      CORECONF server when a request that carries a payload has no
+      Content-Format Option, or when the Content-Format used in the
+      request does not match the one given for that method and resource
+      in Table 1.
 
    The CORECONF server MUST also enforce the different constraints
    associated with the YANG data models implemented.  These constraints
@@ -1837,19 +1834,6 @@ Internet-Draft                  CORECONF                   November 2026
    encoded using the encoding rules of a YANG data template as defined
    in Section 5 of [RFC9254].
 
-
-
-
-
-
-
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 33]
-
-Internet-Draft                  CORECONF                   November 2026
-
-
    module: ietf-coreconf
 
      structure error:
@@ -1857,6 +1841,14 @@ Internet-Draft                  CORECONF                   November 2026
        +-- error-app-tag?     identityref
        +-- error-data-node?   instance-identifier
        +-- error-message?     string
+
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 33]
+
+Internet-Draft                  CORECONF                   December 2026
+
 
    The following 'error-tag' and 'error-app-tag' are defined by the
    ietf-coreconf YANG module, these tags are implemented as YANG
@@ -1897,15 +1889,6 @@ Internet-Draft                  CORECONF                   November 2026
       'length', 'pattern' or 'require-instance' constraint is not
       fulfilled.
 
-
-
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 34]
-
-Internet-Draft                  CORECONF                   November 2026
-
-
       -  error-app-tag 'invalid-datatype' is returned by the CORECONF
          server when CBOR encoding does not follow the rules set by the
          YANG Build-In type or when the value is incompatible with it
@@ -1914,6 +1897,14 @@ Internet-Draft                  CORECONF                   November 2026
 
       -  error-app-tag 'not-in-range' is returned by the CORECONF server
          when the validation of the 'range' property fails.
+
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 34]
+
+Internet-Draft                  CORECONF                   December 2026
+
 
       -  error-app-tag 'invalid-length' is returned by the CORECONF
          server when the validation of the 'length' property fails.
@@ -1951,17 +1942,6 @@ Internet-Draft                  CORECONF                   November 2026
    *  error-tag 'data-missing' is returned by the CORECONF server when a
       data node required to accept the request is not present.
 
-
-
-
-
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 35]
-
-Internet-Draft                  CORECONF                   November 2026
-
-
       -  error-app-tag 'instance-required' is returned by the CORECONF
          server when a leaf of type 'instance-identifier' or 'leafref'
          marked with require-instance set to 'true' refers to an
@@ -1974,6 +1954,13 @@ Internet-Draft                  CORECONF                   November 2026
       unspecified error has occurred.
 
    For example, the CORECONF server might return the following error.
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 35]
+
+Internet-Draft                  CORECONF                   December 2026
+
 
    4.00 Bad Request
    Content-Format: 140 (application/yang-data+cbor; id=sid)
@@ -1999,29 +1986,37 @@ Internet-Draft                  CORECONF                   November 2026
    resources, as well as suitable authentication and authorization
    mechanisms, for example those defined in ACE OAuth [RFC9200].
 
+   This specification does not define a mandatory-to-implement security
+   mechanism.  Applications of CORECONF differ too much for a single
+   security profile to fit them all: DTLS and OSCORE are examples of
+   mechanisms that a deployment can use, and other solutions are
+   possible.  Which mechanism is used is left to the deployment, and to
+   the specifications that profile CORECONF for it.
+
    All the security considerations of [RFC7252], [RFC7959], [RFC8132]
    and [RFC7641] apply to this document as well.  The use of NoSec
-   (Section 9 of [RFC7252]), when OSCORE is not used, is NOT
-   RECOMMENDED.
+   (Section 9 of [RFC7252]), when the CoAP messages are not protected by
+   OSCORE or by another security mechanism, is NOT RECOMMENDED.
 
    In addition, mechanisms for authentication and authorization may need
    to be selected if not provided with the CoAP security mode.
 
-   As [RFC9254] and [RFC4648] are used for payload and SID encoding, the
-   security considerations of those documents also need to be well-
-   understood.
-
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 36]
-
-Internet-Draft                  CORECONF                   November 2026
-
+   As [RFC9254] is used for payload encoding, its security
+   considerations also need to be well-understood.
 
    The YANG module specified in this document defines a schema for data
-   that is designed to be accessed via CORECONF itself.  Which secure
-   transports are mandatory to implement is an open issue (see
-   Appendix D).
+   that is designed to be accessed via CORECONF itself, protected by one
+   of the mechanisms discussed above.
+
+
+
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 36]
+
+Internet-Draft                  CORECONF                   December 2026
+
 
    The module does not define any configuration or state data nodes and
    the usual analysis of which subtrees and data nodes are sensitive or
@@ -2044,19 +2039,15 @@ Internet-Draft                  CORECONF                   November 2026
    (rt=) Link Target Attribute Values", within the "Constrained RESTful
    Environments (CoRE) Parameters" registry.
 
-   +===========+=====================+===========+
-   | Value     | Description         | Reference |
-   +===========+=====================+===========+
-   | core.c.ds | YANG datastore      | RFC XXXX  |
-   +-----------+---------------------+-----------+
-   | core.c.dn | YANG data node      | RFC XXXX  |
-   +-----------+---------------------+-----------+
-   | core.c.yl | YANG module library | RFC XXXX  |
-   +-----------+---------------------+-----------+
-   | core.c.es | YANG event stream   | RFC XXXX  |
-   +-----------+---------------------+-----------+
+   +===========+===================+===========+
+   | Value     | Description       | Reference |
+   +===========+===================+===========+
+   | core.c.ds | YANG datastore    | RFC XXXX  |
+   +-----------+-------------------+-----------+
+   | core.c.es | YANG event stream | RFC XXXX  |
+   +-----------+-------------------+-----------+
 
-               Table 8: Resource Types
+              Table 8: Resource Types
 
    // RFC Ed.: replace RFC XXXX with this RFC number and remove this
    note.
@@ -2069,9 +2060,18 @@ Internet-Draft                  CORECONF                   November 2026
 
 
 
-Veillette, et al.          Expires 6 May 2027                  [Page 37]
+
+
+
+
+
+
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 37]
 
-Internet-Draft                  CORECONF                   November 2026
+Internet-Draft                  CORECONF                   December 2026
 
 
    +===========================+================+======+===========+
@@ -2125,9 +2125,9 @@ Internet-Draft                  CORECONF                   November 2026
 
 
 
-Veillette, et al.          Expires 6 May 2027                  [Page 38]
+Veillette, et al.         Expires 14 June 2027                 [Page 38]
 
-Internet-Draft                  CORECONF                   November 2026
+Internet-Draft                  CORECONF                   December 2026
 
 
    *  Published specification: RFC XXXX
@@ -2147,7 +2147,7 @@ Internet-Draft                  CORECONF                   November 2026
    *  Macintosh file type code(s): N/A
 
    *  Person & email address to contact for further information:
-      iesg&ietf.org
+      iesg@ietf.org
 
    *  Intended usage: COMMON
 
@@ -2181,9 +2181,9 @@ Internet-Draft                  CORECONF                   November 2026
 
 
 
-Veillette, et al.          Expires 6 May 2027                  [Page 39]
+Veillette, et al.         Expires 14 June 2027                 [Page 39]
 
-Internet-Draft                  CORECONF                   November 2026
+Internet-Draft                  CORECONF                   December 2026
 
 
    Name: ietf-coreconf
@@ -2237,18 +2237,14 @@ Internet-Draft                  CORECONF                   November 2026
 
 
 
-Veillette, et al.          Expires 6 May 2027                  [Page 40]
+Veillette, et al.         Expires 14 June 2027                 [Page 40]
 
-Internet-Draft                  CORECONF                   November 2026
+Internet-Draft                  CORECONF                   December 2026
 
 
    [RFC3688]  Mealling, M., "The IETF XML Registry", BCP 81, RFC 3688,
               DOI 10.17487/RFC3688, January 2004,
               <https://www.rfc-editor.org/rfc/rfc3688>.
-
-   [RFC4648]  Josefsson, S., "The Base16, Base32, and Base64 Data
-              Encodings", RFC 4648, DOI 10.17487/RFC4648, October 2006,
-              <https://www.rfc-editor.org/rfc/rfc4648>.
 
    [RFC6020]  Bjorklund, M., Ed., "YANG - A Data Modeling Language for
               the Network Configuration Protocol (NETCONF)", RFC 6020,
@@ -2288,19 +2284,19 @@ Internet-Draft                  CORECONF                   November 2026
               (CoAP)", RFC 8132, DOI 10.17487/RFC8132, April 2017,
               <https://www.rfc-editor.org/rfc/rfc8132>.
 
-
-
-
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 41]
-
-Internet-Draft                  CORECONF                   November 2026
-
-
    [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
               2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
               May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
+
+
+
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 41]
+
+Internet-Draft                  CORECONF                   December 2026
+
 
    [RFC8342]  Bjorklund, M., Schoenwaelder, J., Shafer, P., Watsen, K.,
               and R. Wilton, "Network Management Datastore Architecture
@@ -2344,19 +2340,19 @@ Internet-Draft                  CORECONF                   November 2026
               January 2012, <https://www.rfc-editor.org/rfc/rfc6347>.
               This specification is obsoleted by [RFC9147].
 
-
-
-
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 42]
-
-Internet-Draft                  CORECONF                   November 2026
-
-
    [RFC6690]  Shelby, Z., "Constrained RESTful Environments (CoRE) Link
               Format", RFC 6690, DOI 10.17487/RFC6690, August 2012,
               <https://www.rfc-editor.org/rfc/rfc6690>.
+
+
+
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 42]
+
+Internet-Draft                  CORECONF                   December 2026
+
 
    [RFC7317]  Bierman, A. and M. Bjorklund, "A YANG Data Model for
               System Management", RFC 7317, DOI 10.17487/RFC7317, August
@@ -2403,16 +2399,17 @@ Appendix A.  ietf-coreconf YANG module
      namespace "urn:ietf:params:xml:ns:yang:ietf-coreconf";
      prefix coreconf;
 
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 43]
-
-Internet-Draft                  CORECONF                   November 2026
-
-
      import ietf-datastores {
        prefix ds;
        reference
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 43]
+
+Internet-Draft                  CORECONF                   December 2026
+
+
          "RFC 8342: Network Management Datastore Architecture (NMDA)";
      }
 
@@ -2458,17 +2455,17 @@ Internet-Draft                  CORECONF                   November 2026
         to the license terms contained in, the Revised BSD License
         set forth in Section 4.c of the IETF Trust's Legal Provisions
         Relating to IETF Documents
-
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 44]
-
-Internet-Draft                  CORECONF                   November 2026
-
-
         (https://trustee.ietf.org/license-info).
 
         This version of this YANG module is part of RFC XXXX;
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 44]
+
+Internet-Draft                  CORECONF                   December 2026
+
+
         see the RFC itself for full legal notices.";
 
      revision 2026-03-02 {
@@ -2514,17 +2511,16 @@ Internet-Draft                  CORECONF                   November 2026
           by a CORECONF client fails to comply with the 'mandatory'
           constraint defined. The 'mandatory' constraint is
           enforced for leafs and choices, unless the node or any of
-
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 45]
-
-Internet-Draft                  CORECONF                   November 2026
-
-
           its ancestors have a 'when' condition or 'if-feature'
           expression that evaluates to 'false'.";
      }
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 45]
+
+Internet-Draft                  CORECONF                   December 2026
+
 
      identity unknown-element {
        base error-tag;
@@ -2570,18 +2566,18 @@ Internet-Draft                  CORECONF                   November 2026
           content as defined in [RFC8949] or don't
           comply with the CBOR structure defined within this
           document.";
-
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 46]
-
-Internet-Draft                  CORECONF                   November 2026
-
-
      }
 
      identity data-not-unique {
        base error-app-tag;
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 46]
+
+Internet-Draft                  CORECONF                   December 2026
+
+
        description
          "Returned by the CORECONF server when the validation of the
           'unique' constraint of a list or leaf-list fails.";
@@ -2626,18 +2622,17 @@ Internet-Draft                  CORECONF                   November 2026
 
      identity not-in-range {
        base error-app-tag;
-
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 47]
-
-Internet-Draft                  CORECONF                   November 2026
-
-
        description
          "Returned by the CORECONF server when the validation of the
           'range' property fails.";
      }
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 47]
+
+Internet-Draft                  CORECONF                   December 2026
+
 
      identity invalid-length {
        base error-app-tag;
@@ -2682,19 +2677,19 @@ Internet-Draft                  CORECONF                   November 2026
      identity missing-choice {
        base error-app-tag;
        description
-
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 48]
-
-Internet-Draft                  CORECONF                   November 2026
-
-
          "Returned by the CORECONF server when no nodes exist in a
           mandatory choice.";
      }
 
      sx:structure error {
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 48]
+
+Internet-Draft                  CORECONF                   December 2026
+
+
        description
          "Optional payload of a 4.00 Bad Request CoAP error.";
 
@@ -2731,20 +2726,11 @@ Internet-Draft                  CORECONF                   November 2026
    }
    <CODE ENDS>
 
-                    Figure 14: ietf-coreconf YANG module
+                    Figure 12: ietf-coreconf YANG module
 
 Appendix B.  ietf-coreconf .sid file
 
    This appendix is normative.
-
-
-
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 49]
-
-Internet-Draft                  CORECONF                   November 2026
-
 
    <CODE BEGINS> file "ietf-coreconf@2026-03-02.sid"
    {
@@ -2752,6 +2738,14 @@ Internet-Draft                  CORECONF                   November 2026
        "module-name": "ietf-coreconf",
        "module-revision": "2026-03-02",
        "assignment-range": [
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 49]
+
+Internet-Draft                  CORECONF                   December 2026
+
+
          {
            "entry-point": "1000",
            "size": "100"
@@ -2794,20 +2788,20 @@ Internet-Draft                  CORECONF                   November 2026
            "sid": "1006"
          },
          {
-
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 50]
-
-Internet-Draft                  CORECONF                   November 2026
-
-
            "namespace": "identity",
            "identifier": "error-tag",
            "sid": "1007"
          },
          {
            "namespace": "identity",
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 50]
+
+Internet-Draft                  CORECONF                   December 2026
+
+
            "identifier": "instance-required",
            "sid": "1008"
          },
@@ -2850,20 +2844,20 @@ Internet-Draft                  CORECONF                   November 2026
            "namespace": "identity",
            "identifier": "missing-key",
            "sid": "1016"
-
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 51]
-
-Internet-Draft                  CORECONF                   November 2026
-
-
          },
          {
            "namespace": "identity",
            "identifier": "must-violation",
            "sid": "1017"
          },
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 51]
+
+Internet-Draft                  CORECONF                   December 2026
+
+
          {
            "namespace": "identity",
            "identifier": "not-in-range",
@@ -2906,20 +2900,20 @@ Internet-Draft                  CORECONF                   November 2026
          },
          {
            "namespace": "data",
-
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 52]
-
-Internet-Draft                  CORECONF                   November 2026
-
-
            "identifier": "/ietf-coreconf:error/error-app-tag",
            "sid": "1025"
          },
          {
            "namespace": "data",
            "identifier": "/ietf-coreconf:error/error-data-node",
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 52]
+
+Internet-Draft                  CORECONF                   December 2026
+
+
            "sid": "1026"
          },
          {
@@ -2937,7 +2931,7 @@ Internet-Draft                  CORECONF                   November 2026
    }
    <CODE ENDS>
 
-                     Figure 15: ietf-coreconf SID file
+                     Figure 13: ietf-coreconf SID file
 
 Appendix C.  SIDs used in the examples
 
@@ -2965,9 +2959,15 @@ Appendix C.  SIDs used in the examples
 
 
 
-Veillette, et al.          Expires 6 May 2027                  [Page 53]
+
+
+
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 53]
 
-Internet-Draft                  CORECONF                   November 2026
+Internet-Draft                  CORECONF                   December 2026
 
 
     +========================+======+================================+
@@ -3021,47 +3021,45 @@ Internet-Draft                  CORECONF                   November 2026
 
 
 
-Veillette, et al.          Expires 6 May 2027                  [Page 54]
+Veillette, et al.         Expires 14 June 2027                 [Page 54]
 
-Internet-Draft                  CORECONF                   November 2026
+Internet-Draft                  CORECONF                   December 2026
 
 
-       +=====================+======+==============================+
-       | Node                | SID  | Used in                      |
-       +=====================+======+==============================+
-       | module ietf-system  | 1700 | Section 3.3.1                |
-       +---------------------+------+------------------------------+
-       | timezone-utc-offset | 1740 | Section 6                    |
-       +---------------------+------+------------------------------+
-       | clock (container)   | 1721 | Section 3.3.1                |
-       +---------------------+------+------------------------------+
-       | boot-datetime       | 1722 | Section 3.3.1, Section 5.2.2 |
-       +---------------------+------+------------------------------+
-       | current-datetime    | 1723 | Section 3.1.3.1,             |
-       |                     |      | Section 3.3.1, Section 5.2.2 |
-       +---------------------+------+------------------------------+
-       | ntp/enabled         | 1755 | Section 3.2.3.1              |
-       +---------------------+------+------------------------------+
-       | ntp/server (list)   | 1756 | Section 3.2.3.1              |
-       +---------------------+------+------------------------------+
-       | name (of a server)  | 1759 | Section 3.2.3.1              |
-       +---------------------+------+------------------------------+
-       | prefer (of a        | 1760 | Section 3.2.3.1              |
-       | server)             |      |                              |
-       +---------------------+------+------------------------------+
-       | udp (of a server)   | 1761 | Section 3.2.3.1              |
-       +---------------------+------+------------------------------+
-       | address (of udp)    | 1762 | Section 3.2.3.1              |
-       +---------------------+------+------------------------------+
+     +======================+======+================================+
+     | Node                 | SID  | Used in                        |
+     +======================+======+================================+
+     | module ietf-system   | 1700 | Section 3.3.1                  |
+     +----------------------+------+--------------------------------+
+     | timezone-utc-offset  | 1740 | Section 6                      |
+     +----------------------+------+--------------------------------+
+     | clock (container)    | 1721 | Section 3.3.1                  |
+     +----------------------+------+--------------------------------+
+     | boot-datetime        | 1722 | Section 3.3.1                  |
+     +----------------------+------+--------------------------------+
+     | current-datetime     | 1723 | Section 3.1.3.1, Section 3.3.1 |
+     +----------------------+------+--------------------------------+
+     | ntp/enabled          | 1755 | Section 3.2.3.1                |
+     +----------------------+------+--------------------------------+
+     | ntp/server (list)    | 1756 | Section 3.2.3.1                |
+     +----------------------+------+--------------------------------+
+     | name (of a server)   | 1759 | Section 3.2.3.1                |
+     +----------------------+------+--------------------------------+
+     | prefer (of a server) | 1760 | Section 3.2.3.1                |
+     +----------------------+------+--------------------------------+
+     | udp (of a server)    | 1761 | Section 3.2.3.1                |
+     +----------------------+------+--------------------------------+
+     | address (of udp)     | 1762 | Section 3.2.3.1                |
+     +----------------------+------+--------------------------------+
 
-                                  Table 12
+                                 Table 12
 
    The YANG library, as assumed in Section 5.1:
 
                    +==============+======+=============+
                    | Node         | SID  | Used in     |
                    +==============+======+=============+
-                   | YANG library | 2351 | Section 5.1 |
+                   | yang-library | 2351 | Section 5.1 |
                    +--------------+------+-------------+
 
                                   Table 13
@@ -3077,9 +3075,11 @@ Internet-Draft                  CORECONF                   November 2026
 
 
 
-Veillette, et al.          Expires 6 May 2027                  [Page 55]
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 55]
 
-Internet-Draft                  CORECONF                   November 2026
+Internet-Draft                  CORECONF                   December 2026
 
 
                   +=================+======+===========+
@@ -3133,9 +3133,9 @@ Internet-Draft                  CORECONF                   November 2026
 
 
 
-Veillette, et al.          Expires 6 May 2027                  [Page 56]
+Veillette, et al.         Expires 14 June 2027                 [Page 56]
 
-Internet-Draft                  CORECONF                   November 2026
+Internet-Draft                  CORECONF                   December 2026
 
 
                +===================+=======+===============+
@@ -3174,41 +3174,29 @@ Internet-Draft                  CORECONF                   November 2026
 
                                  Table 17
 
-Appendix D.  Open Issues
-
-   This section is to be removed before publishing as an RFC.
-
-   The following issues are not resolved in this revision and are
-   planned for discussion at IETF 127 (see https://github.com/core-
-   wg/comi/issues (https://github.com/core-wg/comi/issues)):
-
-   *  How a SID is encoded in a URI path segment, and whether CORECONF
-      supports discovery of individual data nodes through such URIs, or
-      only through FETCH and the YANG library (issue #19, pull request
-      #26).
-
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 57]
-
-Internet-Draft                  CORECONF                   November 2026
-
-
-   *  Whether the Content-Format Option is required on a POST to the
-      datastore resource, where the same method is used both to create
-      the datastore and to invoke an RPC or action (issue #29).
-
-   *  Which security mechanisms a CORECONF implementation is required to
-      support.
-
 List of Figures
 
    Figure 1:  Abstract CORECONF architecture
-   Figure 11:  Discovery Example: Data Store
-   Figure 12:  Discovery Example: Data Node
-   Figure 13:  Discovery Example: Event Stream
-   Figure 14:  ietf-coreconf YANG module
-   Figure 15:  ietf-coreconf SID file
+   Figure 2:  Generic format of FETCH interchange
+   Figure 3:  Generic format of iPATCH interchange
+   Figure 4:  Generic format of full datastore GET interchange
+   Figure 5:  Generic format of full datastore PUT interchange
+   Figure 6:  Generic format of full datastore DELETE interchange
+   Figure 7:  Generic format of event-stream GET interchange
+   Figure 8:  Generic format of event-stream FETCH interchange
+   Figure 9:  Generic format of RPC and action POST interchange
+   Figure 10:  Discovery Example: Data Store
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 57]
+
+Internet-Draft                  CORECONF                   December 2026
+
+
+   Figure 11:  Discovery Example: Event Stream
+   Figure 12:  ietf-coreconf YANG module
+   Figure 13:  ietf-coreconf SID file
 
 List of Tables
 
@@ -3222,6 +3210,13 @@ List of Tables
    Table 8:   Resource Types
    Table 9:   Content Formats
    Table 10:  Media Types
+   Table 11:  tbl-sid-interfaces
+   Table 12:  tbl-sid-system
+   Table 13:  tbl-sid-library
+   Table 14:  tbl-sid-coreconf
+   Table 15:  tbl-sid-example-ops
+   Table 16:  tbl-sid-example-server-farm
+   Table 17:  tbl-sid-example-port
 
 Acknowledgments
 
@@ -3233,22 +3228,29 @@ Acknowledgments
    motivated massively simplifying (and fixing) the URI construction for
    GET/PUT/POST requests.
 
+   Vojtěch Vilímek reviewed the document in depth in 2026.  He
+   contributed the CoAP diagnostic notation of the examples, the
+   complete Media-Type table and the event stream messages without
+   notifications, and raised many of the issues addressed in that
+   period, among them the consistent use of SIDs in the examples, error
+   handling in event streams, the empty RPC output, and data node
+   discovery.
+
    The specification has further benefited from comments (alphabetical
    order) by Rodney Cummings, Dee Denteneer, Esko Dijk, Klaus Hartke,
    Michael van Hartskamp, Tanguy Ropitault, Jürgen Schönwälder, Anuj
-   Sehgal, Zach Shelby, Hannes Tschofenig, Michael Verschoor, Vojtech
-   Vilimek, and Thomas Watteyne.
+   Sehgal, Zach Shelby, Hannes Tschofenig, Michael Verschoor, and Thomas
+   Watteyne.
+
+
+
+
+Veillette, et al.         Expires 14 June 2027                 [Page 58]
+
+Internet-Draft                  CORECONF                   December 2026
+
 
 Contributors
-
-
-
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 58]
-
-Internet-Draft                  CORECONF                   November 2026
-
 
    Ivaylo Petrov
    Google
@@ -3299,6 +3301,4 @@ Authors' Addresses
 
 
 
-
-
-Veillette, et al.          Expires 6 May 2027                  [Page 59]
+Veillette, et al.         Expires 14 June 2027                 [Page 59]
