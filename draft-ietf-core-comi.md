@@ -546,9 +546,9 @@ that has a default value, and the leaf has not been given a value by any
 client yet, the server MUST return the default value of the leaf.
 
 If the target of a GET or FETCH method is a data node that represents a
-container or list that has child resources with default values,
-and these have not been given a value yet, the server MUST NOT return the
-child resource if `d`=`t`, and MUST return the child resource if `d`=`a`.
+container or list that has descendant data nodes with default values,
+and these have not been given a value yet, the server MUST NOT return those
+data nodes if `d`=`t`, and MUST return them if `d`=`a`.
 
 If this query parameter is not present, the default value is "t" (the quotes are
 added for readability, but they are not part of the payload).
@@ -884,7 +884,7 @@ Content-Format: TBD3 (application/yang-instances+cbor-seq)
 {: #fig-es-fetch title="Generic format of event-stream FETCH interchange"}
 
 When filtering is not supported by a CORECONF server, the request
-payload can be ignored: all event notifications are then reported
+payload can be ignored (its Content-Format is still checked, see {{media-type}}): all event notifications are then reported
 independently of the presence and content of the request payload.
 
 
@@ -1212,10 +1212,12 @@ indefinite-length encoded array.)
 
 # Application Discovery {#discovery}
 
-Two application discovery mechanisms are supported by CORECONF, the YANG library
-data model as defined by {{I-D.ietf-core-yang-library}} and
-the CORE resource discovery {{RFC6690}}.
-Implementers may choose to implement one or the other or both.
+Two application discovery mechanisms are supported by CORECONF, and they answer
+different questions.
+CoRE resource discovery {{RFC6690}} locates the CORECONF resources: the
+datastore, the event streams and, if implemented, the YANG library resource.
+The YANG library data model {{I-D.ietf-core-yang-library}} describes which
+modules, and therefore which data nodes, the server implements.
 
 ## YANG library {#yang-library}
 
