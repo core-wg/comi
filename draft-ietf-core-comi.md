@@ -2146,23 +2146,6 @@ The module example-port, used for notifications:
 | port-fault             | 60012 | {{event-stream-example}}              |
 {: #tbl-sid-example-port}
 
-# Open Issues {#open-issues}
-{:removeInRFC="true"}
-
-The following issues are not resolved in this revision and are planned for
-discussion at IETF 127 (see <https://github.com/core-wg/comi/issues>):
-
-* How a SID is encoded in a URI path segment, and whether CORECONF supports
-  discovery of individual data nodes through such URIs, or only through FETCH
-  and the YANG library (issue #19, pull request #26).
-
-* Whether the Content-Format Option is required on a POST to the datastore
-  resource, where the same method is used both to create the datastore and to
-  invoke an RPC or action (issue #29).
-
-* Which security mechanisms a CORECONF implementation is required to support.
-
-
 {::include-all lists.md}
 
 # Acknowledgments
