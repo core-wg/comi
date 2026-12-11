@@ -411,21 +411,26 @@ The different Media-Type usages are summarized in the table below:
 | GET response    | datastore    | application/yang-data+cbor; id=sid    |
 | PUT request     | datastore    | application/yang-data+cbor; id=sid    |
 | PUT response    | datastore    | N/A                                   |
-| POST request    | datastore    | application/yang-data+cbor; id=sid    |
-| POST response   | datastore    | N/A                                   |
 | DELETE request  | datastore    | N/A                                   |
 | DELETE response | datastore    | N/A                                   |
 | GET request     | event stream | N/A                                   |
 | GET response    | event stream | application/yang-instances+cbor-seq   |
 | FETCH request   | event stream | application/yang-identifiers+cbor-seq |
 | FETCH response  | event stream | application/yang-instances+cbor-seq   |
-| POST request    | rpc, action  | application/yang-instances+cbor-seq   |
-| POST response   | rpc, action  | application/yang-instances+cbor-seq   |
+| POST request (RPC, action) | datastore | application/yang-instances+cbor-seq |
+| POST response (RPC, action) | datastore | application/yang-instances+cbor-seq |
 | any error <br>response | any   | application/yang-data+cbor; id=sid    |
 {: #tbl-mt-uses align="left" title="Summary of Media-Type Usages"}
 
 No Media-Type (N/A) is used if the method request or response does not
 carry a payload.
+
+A CORECONF client MUST include a Content-Format Option in every request that
+carries a payload, indicating the Media-Type given in {{tbl-mt-uses}}.
+A CORECONF server MUST NOT infer the format of a request payload from its
+content ({{Section 5.5.1 of RFC7252}}); it answers a request that carries a
+payload without a Content-Format Option, or with a Content-Format other than
+the one given in {{tbl-mt-uses}}, with 4.15 (Unsupported Content-Format).
 
 ## Unified datastore {#unified-datastore}
 
@@ -617,9 +622,11 @@ arrays, so messages will preserve their order.
 
 ### POST {#post-operation}
 
-The CoAP POST operation is used in CORECONF for the
-invocation of "ACTION" and "RPC" resources.
-Refer to {{rpc}} for details on "ACTION" and "RPC" resources.
+The CoAP POST method is used in CORECONF only to invoke an RPC or action,
+with a request sent to the datastore resource.
+Refer to {{rpc}} for details.
+POST is not used to create a datastore: PUT creates or replaces a whole
+datastore ({{datastore-access}}).
 
 
 ### iPATCH {#ipatch-operation}
@@ -717,7 +724,7 @@ A data node instance is deleted using an iPATCH with an undefined value, as seen
 
 ## Full datastore access {#datastore-access}
 
-The methods GET, PUT, POST, and DELETE can be used to request, replace, create,
+The methods GET, PUT, and DELETE can be used to request, create or replace,
 and delete a whole datastore respectively.
 
 
@@ -742,16 +749,6 @@ Content-Format: 140 (application/yang-data+cbor; id=sid)
 {: #fig-full-put title="Generic format of full datastore PUT interchange"}
 
 ~~~~ coap
-POST <datastore resource>
-Content-Format: 140 (application/yang-data+cbor; id=sid)
-
-/  CBOR map of SID, instance-value /
-
-2.01 Created
-~~~~
-{: #fig-full-post title="Generic format of full datastore POST interchange"}
-
-~~~~ coap
 DELETE <datastore resource>
 
 2.02 Deleted
@@ -759,7 +756,7 @@ DELETE <datastore resource>
 {: #fig-full-delete title="Generic format of full datastore DELETE interchange"}
 
 The content of the CBOR map represents the complete datastore of the server
-at the GET indication or after a successful processing of a PUT or POST request.
+at the GET indication or after a successful processing of a PUT request.
 
 
 ### Full datastore examples {#datastore-example}
@@ -972,8 +969,9 @@ is included in the filter.
 ## RPC and Action statements {#rpc}
 
 The YANG "action" and "RPC" statements specify the execution of a Remote
-Procedure Call (RPC) in the server.  It is invoked using a POST method to
-an "Action" or "RPC" resource instance.
+Procedure Call (RPC) in the server.  It is invoked using a POST request to
+the datastore resource. The payload identifies the RPC by its SID, or the
+action by its instance-identifier.
 
 The request payload contains the values assigned to the input container when specified.
 The response payload contains the values of the output container when specified.
@@ -1349,13 +1347,13 @@ The following list of common CoAP errors should be implemented by CORECONF serve
 
 * Error 4.04 (Not Found) is returned by the CORECONF server when the CORECONF client is requesting a non-instantiated resource (i.e., data node, datastore, rpc, action or event stream).
 
-* Error 4.05 (Method Not Allowed) is returned by the CORECONF server when the CORECONF client is requesting a method not supported on the targeted resource. (e.g., GET on an rpc, PUT or POST on a data node with "config" set to false).
+* Error 4.05 (Method Not Allowed) is returned by the CORECONF server when the CORECONF client is requesting a method not supported on the targeted resource. (e.g., PUT on an event stream resource).
 
 * Error 4.08 (Request Entity Incomplete) is returned by the CORECONF server if one or multiple blocks of a block transfer request is missing, see {{RFC7959}} for more details.
 
 * Error 4.13 (Request Entity Too Large) may be returned by the CORECONF server during a block transfer request, see {{RFC7959}} for more details.
 
-* Error 4.15 (Unsupported Content-Format) is returned by the CORECONF server when the Content-Format used in the request does not match those specified in {{media-type}}.
+* Error 4.15 (Unsupported Content-Format) is returned by the CORECONF server when a request that carries a payload has no Content-Format Option, or when the Content-Format used in the request does not match those specified in {{media-type}}.
 
 
 The CORECONF server MUST also enforce the different constraints associated with the YANG data models implemented. These constraints are described in {{Section 8 of RFC7950}}. These errors are reported using the CoAP error code 4.00 (Bad Request) and may have the following error container, defined as a YANG data structure {{RFC8791}}, as payload. The YANG definition and associated .sid file are available in {{ietf-coreconf-yang}} and {{ietf-coreconf-sid}}. The error container is encoded using the encoding rules of a YANG data template as defined in {{Section 5 of -yang-cbor}}.

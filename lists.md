@@ -18,9 +18,6 @@
 {{fig-full-put}}:
 : {{<<fig-full-put}}
 
-{{fig-full-post}}:
-: {{<<fig-full-post}}
-
 {{fig-full-delete}}:
 : {{<<fig-full-delete}}
 
