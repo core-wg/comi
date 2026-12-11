@@ -563,7 +563,6 @@ For compactness, indexes of the list instance identifiers returned by the FETCH 
 That means that the client is responsible for remembering the full
 instance-identifiers in its request since no key values will be in the
 response.
-This approach may also help reduce implementation complexity since the format of each entry within the CBOR sequence of the FETCH response is identical to the format of the corresponding GET response.
 
 ~~~ coap
 FETCH <datastore resource>  / Request /
@@ -1528,7 +1527,7 @@ Each of these media types share the following information:
 
     *  Macintosh file type code(s): N/A
 
-  *  Person & email address to contact for further information: iesg&ietf.org
+  *  Person & email address to contact for further information: iesg@ietf.org
 
   *  Intended usage: COMMON
 
