@@ -67,7 +67,6 @@ contributor:
 normative:
   RFC3688: xmlreg
   RFC6020: yang10
-  RFC4648: base
   RFC6241: netconf
   RFC6243: nc-wd
   RFC8949: cbor
@@ -100,7 +99,7 @@ informative:
 
 This document describes a network management interface for constrained devices
 and networks, called CoAP Management Interface (CORECONF). The Constrained Application
-Protocol (CoAP) is used to access datastore and data node resources specified
+Protocol (CoAP) is used to access a datastore and its data nodes specified
 in YANG, or SMIv2 converted to YANG. CORECONF uses the YANG to CBOR mapping and converts
 YANG identifier strings to numeric identifiers for payload size reduction.
 CORECONF extends the set of YANG based
@@ -135,7 +134,7 @@ NETCONF needs multiple round trips.
 
 To promote small messages, CORECONF uses a YANG to CBOR mapping
 {{-yang-cbor}} and numeric identifiers {{-core-sid}}
-to minimize CBOR payloads and URI length.
+to minimize CBOR payloads.
 
 ## Terminology {#terminology}
 
@@ -148,9 +147,6 @@ The following term is defined in {{-core-sid}}: YANG schema item identifier (YAN
 The following terms are defined in the CoAP protocol {{RFC7252}}: Confirmable Message, Content-Format, Endpoint.
 
 The following terms are defined in this document:
-
-data node resource:
-: a CoAP resource that models a YANG data node.
 
 datastore resource:
 : a CoAP resource that models a YANG datastore.
@@ -413,6 +409,8 @@ The different Media-Type usages are summarized in the table below:
 | PUT response    | datastore    | N/A                                   |
 | DELETE request  | datastore    | N/A                                   |
 | DELETE response | datastore    | N/A                                   |
+| GET request     | YANG library | N/A                                   |
+| GET response    | YANG library | application/yang-data+cbor; id=sid    |
 | GET request     | event stream | N/A                                   |
 | GET response    | event stream | application/yang-instances+cbor-seq   |
 | FETCH request   | event stream | application/yang-identifiers+cbor-seq |
@@ -462,6 +460,13 @@ select (see {{discovery}}).
 
 YANG data node instances are accessible by performing FETCH and iPATCH
 operations on the datastore resource.
+CORECONF does not define a CoAP resource for each data node, and SIDs do not
+appear in URIs: a data node instance is addressed by its instance-identifier,
+carried in the payload of a request to the datastore resource.
+URIs locate resources; which data nodes a server implements is described by
+the YANG library ({{yang-library}}).
+Discovering data nodes through links that carry more metadata than a URI is
+out of scope of this document.
 
 CORECONF also supports event stream resources used to observe notification instances.
 Event stream resources can be discovered using resource type (rt): core.c.es.
@@ -471,6 +476,7 @@ The description of the CORECONF management interface is shown in the table below
 | CoAP resource                | Example path  | rt          |
 | Datastore resource           | /c            | core.c.ds   |
 | Default event stream resource | /s            | core.c.es   |
+| YANG library resource (optional) | /l         | core.c.yl   |
 {: #tbl-resources align="left" title="Resources, example paths, and resource types (rt)"}
 
 The path values in the table are example ones. On discovery, the server makes
@@ -513,8 +519,8 @@ The allowed values are:
 |  a    |  Return all descendant data nodes  |
 {: #tbl-c-values align="left" title="Values for the 'c' query parameter"}
 
-This option is only allowed for GET and FETCH methods on datastore and
-data node resources.  A 4.02 (Bad Option) error is returned if used for other
+This option is only allowed for GET and FETCH methods on the datastore
+resource.  A 4.02 (Bad Option) error is returned if used for other
 methods or resource types.
 
 If this query parameter is not present, the default value is "a" (the quotes
@@ -1219,19 +1225,32 @@ the list of datastores implemented.
 As described in {{RFC6690}}, the location of the YANG library can be found by
 sending a GET request to
 "/.well-known/core" including a resource type (RT) parameter with the value
-"core.c.yl". Upon success, the return payload will contain the root resource
-of the YANG library module.
+"core.c.yl". Upon success, the return payload contains a link to the YANG
+library resource. Its path is chosen by the server; a SID is not encoded in it.
+A GET request to that resource returns the YANG library data in
+application/yang-data+cbor; id=sid.
 
-The following example assumes that the SID of the YANG library is 2351 (`kv` after
-encoding as specified in {{id-compression}}) and that the server uses /c as
-datastore resource path.
+The following example assumes that the server uses /l as the YANG library
+resource path, and that the SID of the YANG library is 2351.
 
 ~~~~ coap
 GET /.well-known/core?rt=core.c.yl
 
-RES: 2.05 Content
+2.05 Content
 Content-Format: 40 (application/link-format)
-</c/kv>;rt="core.c.yl"
+
+</l>;rt="core.c.yl"
+
+GET /l
+
+2.05 Content
+Content-Format: 140 (application/yang-data+cbor; id=sid)
+
+{
+  2351 : {          / yang-library (SID 2351) /
+    / ... /
+  }
+}
 ~~~~
 
 ## Resource Discovery
@@ -1275,39 +1294,6 @@ Content-Format: 40 (application/link-format)
 ~~~~
 {: #discovery-ex-ds
 title="Discovery Example: Data Store"}
-
-### Data node Resource Discovery {#datanode-discovery}
-
-If implemented, the presence and location of (path to) each data node
-implemented by the CORECONF server are discovered by sending a GET request to
-"/.well-known/core" including a resource type (RT) parameter with the value
-"core.c.dn".
-
-Upon success, the return payload contains the SID assigned to each data node
-and their location.
-
-The example below shows the discovery of the presence and location of
-data nodes. Data nodes '/ietf-system:system-state/clock/boot-datetime' (SID 1722)
-and '/ietf-system:system-state/clock/current-datetime' (SID 1723) are returned.
-The example assumes that the server uses /c as datastore resource path.
-
-
-~~~~ coap
-GET /.well-known/core?rt=core.c.dn
-
-2.05 Content
-Content-Format: 40 (application/link-format)
-
-</c/a6>;rt="core.c.dn",
-</c/a7>;rt="core.c.dn"
-~~~~
-{: #discovery-ex-dn
-title="Discovery Example: Data Node"}
-
-Without additional filtering, the list of data nodes may become prohibitively
-long. If this is the case implementations SHOULD support a way to obtain all
-links using multiple GET requests (for example through some form of
-pagination).
 
 ### Event stream Resource Discovery
 
@@ -1450,9 +1436,8 @@ is not used, is NOT RECOMMENDED.
 In addition, mechanisms for authentication and authorization may need to be
 selected if not provided with the CoAP security mode.
 
-As {{-yang-cbor}} and {{RFC4648}} are used for payload and SID
-encoding, the security considerations of those documents also need to be
-well-understood.
+As {{-yang-cbor}} is used for payload encoding, its security considerations
+also need to be well-understood.
 
 The YANG module specified in this document defines a schema for data that is
 designed to be accessed via CORECONF itself. Which secure transports are mandatory to implement is
@@ -1478,7 +1463,6 @@ This document adds the following resource type to the "Resource Type (rt=) Link 
 
 | Value       | Description         | Reference |
 | core.c.ds   | YANG datastore      | RFC XXXX  |
-| core.c.dn   | YANG data node      | RFC XXXX  |
 | core.c.yl   | YANG module library | RFC XXXX  |
 | core.c.es   | YANG event stream   | RFC XXXX  |
 {: #tbl-rt align="left" title="Resource Types"}
@@ -2098,8 +2082,8 @@ ietf-system:
 | module ietf-system     | 1700 | {{datastore-example}}                  |
 | timezone-utc-offset    | 1740 | {{error-handling}}                     |
 | clock (container)      | 1721 | {{datastore-example}}                  |
-| boot-datetime          | 1722 | {{datastore-example}}, {{datanode-discovery}} |
-| current-datetime       | 1723 | {{fetch-example}}, {{datastore-example}}, {{datanode-discovery}} |
+| boot-datetime          | 1722 | {{datastore-example}}                  |
+| current-datetime       | 1723 | {{fetch-example}}, {{datastore-example}} |
 | ntp/enabled            | 1755 | {{ipatch-example}}                     |
 | ntp/server (list)      | 1756 | {{ipatch-example}}                     |
 | name (of a server)     | 1759 | {{ipatch-example}}                     |

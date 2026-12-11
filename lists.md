@@ -33,9 +33,6 @@
 {{discovery-ex-ds}}:
 : {{<<discovery-ex-ds}}
 
-{{discovery-ex-dn}}:
-: {{<<discovery-ex-dn}}
-
 {{discovery-ex-es}}:
 : {{<<discovery-ex-es}}
 
