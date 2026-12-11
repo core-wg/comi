@@ -1429,6 +1429,13 @@ this includes DTLS {{-dtls13}}{{RFC6347}} and OSCORE {{RFC8613}} for protected a
 resources, as well as suitable authentication and authorization mechanisms, for
 example those defined in ACE OAuth {{RFC9200}}.
 
+This specification does not define a mandatory-to-implement security
+mechanism. Applications of CORECONF differ too much for a single security
+profile to fit them all: DTLS and OSCORE are examples of mechanisms that a
+deployment can use, and other solutions are possible. Which mechanism is used
+is left to the deployment, and to the specifications that profile CORECONF
+for it.
+
 All the security considerations of {{RFC7252}}, {{RFC7959}}, {{RFC8132}} and
 {{RFC7641}} apply to this document as well. The use of NoSec ({{Section 9 of RFC7252}}), when OSCORE
 is not used, is NOT RECOMMENDED.
@@ -1440,8 +1447,8 @@ As {{-yang-cbor}} is used for payload encoding, its security considerations
 also need to be well-understood.
 
 The YANG module specified in this document defines a schema for data that is
-designed to be accessed via CORECONF itself. Which secure transports are mandatory to implement is
-an open issue (see {{open-issues}}).
+designed to be accessed via CORECONF itself, protected by one of the
+mechanisms discussed above.
 
 The module does not define any configuration or state data nodes and the usual analysis of which subtrees and data nodes are sensitive or
 vulnerable to write or read operations does not apply to it.
