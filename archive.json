@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-05T05:10:31.522663+00:00",
+  "timestamp": "2026-12-13T11:44:15.346301+00:00",
   "repo": "core-wg/comi",
   "labels": [
     {
@@ -242,15 +242,15 @@
       "id": "I_kwDOBM6Qn88AAAABLvtctw",
       "title": "Hard to implement processing of POST method",
       "url": "https://github.com/core-wg/comi/issues/29",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "vvilimek",
       "authorAssociation": "CONTRIBUTOR",
       "assignees": [],
       "labels": [],
       "body": "The `POST` method is used by both datastore and rpc/action. The datastore use POST method for full datastore creation. The rpc/action use it for simple RPC invocation.\n\nBoth of these option use datastore resource URI (`</c>` example in the draft's text). This means that the implementation must either depend\non `Content-Format` option or guess the action from the payload content. (If I understand it correctly, usage of `Content-Format` is optional,\nyet highly recommended).\n\n### Possible solution:\nCreate a new resource type for all rpc/actions:\n| Value | Description | Reference |\n| :--- | :--- | :--- |\n| core.c.r | YANG rpcs and YANG actions | RFC XXXX |\n\nExample URI:\n| CoAP resource | Example path | rt |\n| :--- | :--- | :--- |\n| YANG RPC resource | /r | core.c.r |\n\nThe YANG RPC resource applies for all YANG `rpc`s and `action`s.\n\n\n### Data editing\nBased on Andy Bierman's finding the CoAP iPATCH requires atomic processing, it may happen the we shall use POST also in places where\nthe iPATCH is now used. (Only if we proceed to relax the atomicity semantics of the CORECONF operations.)\n\n### Notes:\n\nSee also #28",
       "createdAt": "2026-08-06T16:30:17Z",
-      "updatedAt": "2026-11-04T14:46:20Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-11T13:44:03Z",
+      "closedAt": "2026-12-11T13:44:03Z",
       "comments": [
         {
           "author": "apelov",
@@ -286,6 +286,13 @@
           "body": "We probably need to go for early allocation of the Content-Format values we need (TBD2, TBD3) and the media types needed for that.  Asking for 0..255 range.",
           "createdAt": "2026-11-04T14:45:02Z",
           "updatedAt": "2026-11-04T14:46:20Z"
+        },
+        {
+          "author": "apelov",
+          "authorAssociation": "CONTRIBUTOR",
+          "body": "Addressed -23:\n- POST on the datastore resource only invokes an RPC or action. Creating a datastore is done with PUT (2.01 Created, or 2.04 Changed when it replaces one). POST-create was a leftover of -13, which moved RPC invocation onto the datastore resource and never removed it\n  \n- A client MUST send the Content-Format Option on every request with a payload, and the server MUST answer 4.15 when it is missing or does not match the table (Section \"Media-Types\").\n\nSo no separate RPC resource is needed: the ambiguity is gone. The early allocation of TBD2/TBD3 is a separate step (chairs/IANA); I'll follow up on that separately. Reopen if the text doesn't do it for you.\n",
+          "createdAt": "2026-12-11T13:44:01Z",
+          "updatedAt": "2026-12-11T13:44:01Z"
         }
       ]
     },
@@ -294,16 +301,24 @@
       "id": "I_kwDOBM6Qn88AAAABNM5zpQ",
       "title": "edditorial: Erroneous RPC example",
       "url": "https://github.com/core-wg/comi/issues/30",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "vvilimek",
       "authorAssociation": "CONTRIBUTOR",
       "assignees": [],
       "labels": [],
       "body": "Section 3.5.1 RPC Example (`{#rpc-exampe}`)\nhttps://github.com/core-wg/comi/blob/f9f19d9c19285fdc3d1ba30af628773033531ba7/draft-ietf-core-comi.md?plain=1#L915-L920\n\nThe RFC 9254 requires that the RPC input (and almost all other internal nodes) are encoded using CBOR map, not NULL.\nFor more details see [The 'container' and Other Nodes from the Data Tree](https://www.rfc-editor.org/rfc/rfc9254.html#name-the-container-and-other-nod).",
       "createdAt": "2026-08-18T10:46:03Z",
-      "updatedAt": "2026-08-18T10:46:03Z",
-      "closedAt": null,
-      "comments": []
+      "updatedAt": "2026-12-11T13:44:20Z",
+      "closedAt": "2026-12-11T13:44:20Z",
+      "comments": [
+        {
+          "author": "apelov",
+          "authorAssociation": "CONTRIBUTOR",
+          "body": "Fixed in -22 (#32): the RPC example's input and output are CBOR maps, and an RPC without output returns `{}` (Section \"RPC Example\"). Reopen if the text doesn't do it for you.\n",
+          "createdAt": "2026-12-11T13:44:19Z",
+          "updatedAt": "2026-12-11T13:44:19Z"
+        }
+      ]
     }
   ],
   "pulls": [
@@ -1070,21 +1085,21 @@
       "id": "PR_kwDOBM6Qn872TEVa",
       "title": "Specify how a SID is encoded in a URI path segment",
       "url": "https://github.com/core-wg/comi/pull/26",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "apelov",
       "authorAssociation": "CONTRIBUTOR",
       "assignees": [],
       "labels": [],
       "body": "## Problem\n\nThe draft uses a SID-to-URI-path encoding that it never specifies.\n\nDiscovery examples return `</c/kv>` (\u00a75.1), `</c/a6>` and `</c/a7>` (\u00a75.2.2). \u00a75.1 says the\nYANG library SID 2351 becomes `kv` \"after encoding as specified in Section 2.2\" \u2014 but \u00a72.2\nonly says that SIDs are numeric identifiers. Grepping the source for `base64`,\n`percent-encod` or `path segment` returns nothing.\n\nThis is load-bearing for interop, not cosmetic: a `core.c.dn` discovery response carries no\nSID attribute, so a client has to decode `a6` back to 1722 to learn which data node a link\nrefers to.\n\n## Why this misleads rather than merely slowing an implementer down\n\nThe scheme is a **positional base-64 numeral** \u2014 the SID's binary value cut into 6-bit digits\n\u2014 *not* base 64 applied to an octet string. Both natural readings of \"base64 the SID\" give a\ndifferent, wrong answer:\n\n| Reading | SID 2351 gives | |\n|---|---|---|\n| Positional base-64 numeral (what the draft's examples use) | `kv` | \u2705 |\n| base64url of the raw bytes `0x092f` | `CS8` | \u274c |\n| base64url of the CBOR encoding `0x19092f` | `GQkv` | \u274c |\n\nThe positional reading reproduces all three examples in the draft and round-trips:\n`kv`\u21922351, `a6`\u21921722, `a7`\u21921723.\n\nNote that `GQkv` ends in `kv`, so a reader who tries the CBOR variant gets something that\nlooks tantalisingly close and is still wrong.\n\n## Second gap: the alphabet is not pinned down by any example\n\nThe digit values appearing across all the draft's examples are 26, 36, 47, 58 and 59 \u2014 all\nbelow 62. Since base 64 and base 64url differ only at digits 62 and 63 (`+`/`/` versus\n`-`/`_`), **no example in the document distinguishes them.**\n\nThe new text states base 64url explicitly. `/` inside a path segment would be fatal, and\n`k.rb` in the repo root already uses `Base64.urlsafe_encode64(..., padding: false)`, so this\nmatches the evidenced intent.\n\n## The change\n\nOne new subsection, `2.2.1 SIDs in URIs`. 19 lines added, nothing removed, no example\ntouched.\n\nIt is deliberately added as a *child* of \u00a72.2, so \u00a75.1's existing \"as specified in\nSection 2.2\" cross-reference starts resolving to text that actually specifies the encoding \u2014\nwith zero change to \u00a75.1.\n\nSide effect: RFC 4648 becomes an actually-used normative reference. Today it is normative but\ncited exactly once, in Security Considerations, and never where an encoding is defined.\n\n## Open question for review\n\nThe text says leading zero digits `MUST NOT` be emitted, but deliberately says nothing about\nwhether a receiver has to reject them. Leaving receiver behaviour unstated is the smaller\nchange; if the WG prefers strictness, add \"a client MAY reject a representation containing\nleading zero digits.\"\n\n## Notes\n\n- Branched from `main` (`f9f19d9`), independent of #24 and #25. \u00a72.2 is untouched by both, so\n  this should not conflict with either in any merge order.\n- Builds clean with `kdrfc draft-ietf-core-comi.md` (aasvg on PATH), no new xml2rfc warnings,\n  both new `Section N of [RFC4648]` cross-references resolve.\n- `Instance-identifiers` renumbers 2.2.1 \u2192 2.2.2. It is not cross-referenced anywhere, so the\n  renumbering is inert.\n- This is one finding out of a broader review of the current text. The rest is being taken to\n  the co-authors separately rather than filed here.\n",
       "createdAt": "2026-07-25T11:26:58Z",
-      "updatedAt": "2026-11-04T14:35:26Z",
+      "updatedAt": "2026-12-11T13:42:58Z",
       "baseRepository": "core-wg/comi",
       "baseRefName": "main",
       "baseRefOid": "f9f19d9c19285fdc3d1ba30af628773033531ba7",
       "headRepository": "core-wg/comi",
       "headRefName": "pr-sid-uri-encoding",
       "headRefOid": "3d11ede02896618e43a7ae3da32205dec298a7d2",
-      "closedAt": null,
+      "closedAt": "2026-12-11T13:42:58Z",
       "mergedAt": null,
       "mergedBy": null,
       "mergeCommit": null,
@@ -1151,6 +1166,13 @@
           "body": "In principle we do not need it at all. I will have a look on the older revision. For example this is interesting:\r\n```\r\n   +==============================+==============+===========+\r\n   | CoAP resource                | Example path | rt        |\r\n   +==============================+==============+===========+\r\n   | Datastore resource           | /c           | core.c.ds |\r\n   +------------------------------+--------------+-----------+\r\n   | Data node resource           | /c/YANGSID   | core.c.dn |\r\n   +------------------------------+--------------+-----------+\r\n   | Default event steam resource | /s           | core.c.ev |\r\n   +------------------------------+--------------+-----------+\r\n```\r\n\r\nThe `constrained-yang-library` is enough for the schema discovery. There is still problem with instance discovery but as Andy Bierman wrote it is basically a feature of YANG protocols.\r\n\r\nSo we can drop everything regarding resource type `core.c.dn` and the links from Link Format to this \"Data Node\" resource type.",
           "createdAt": "2026-11-04T14:33:54Z",
           "updatedAt": "2026-11-04T14:35:26Z"
+        },
+        {
+          "author": "apelov",
+          "authorAssociation": "CONTRIBUTOR",
+          "body": "Closing without merging, as decided at IETF 127 (https://datatracker.ietf.org/doc/minutes-127-core/): SIDs stay out of URIs.\n\n-23 removes what depended on the encoding: data node resources, the Data node Resource Discovery section, the `core.c.dn` registration, and RFC 4648. As Vojt\u011bch suggested above, everything regarding `core.c.dn` is gone. The YANG library is no longer a separate resource: its data is in the datastore, and a client FETCHes it like any other data node (Section \"YANG library\"); `rt=core.c.yl` is removed too. The CoAP Interface section says why SIDs are not in URIs.\n\nIf the WG wants SIDs in URIs later, this PR has the encoding (a positional base64url numeral, which is what `kv`/`a6` were).\n",
+          "createdAt": "2026-12-11T13:42:57Z",
+          "updatedAt": "2026-12-11T13:42:57Z"
         }
       ],
       "reviews": []
@@ -1643,24 +1665,26 @@
       "id": "PR_kwDOBM6Qn88AAAABMqaa_Q",
       "title": "Collected nits for -22",
       "url": "https://github.com/core-wg/comi/pull/37",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "cabo",
       "authorAssociation": "MEMBER",
       "assignees": [],
       "labels": [],
       "body": "",
       "createdAt": "2026-11-03T21:25:24Z",
-      "updatedAt": "2026-11-03T21:25:24Z",
+      "updatedAt": "2026-12-11T13:32:27Z",
       "baseRepository": "core-wg/comi",
       "baseRefName": "main",
       "baseRefOid": "36eb5812a92ce807173f9ca7b706e4fbc6276317",
       "headRepository": "core-wg/comi",
       "headRefName": "nits22",
       "headRefOid": "884ee45a7165892efc775f255ce2b3e72e946c07",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-11T13:32:27Z",
+      "mergedAt": "2026-12-11T13:32:27Z",
+      "mergedBy": "apelov",
+      "mergeCommit": {
+        "oid": "7b1ae134feef3a454e436323c401102fe51c5798"
+      },
       "comments": [],
       "reviews": []
     }
