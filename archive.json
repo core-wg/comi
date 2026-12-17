@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-13T11:44:15.346301+00:00",
+  "timestamp": "2026-12-17T04:41:54.046773+00:00",
   "repo": "core-wg/comi",
   "labels": [
     {
@@ -1092,7 +1092,7 @@
       "labels": [],
       "body": "## Problem\n\nThe draft uses a SID-to-URI-path encoding that it never specifies.\n\nDiscovery examples return `</c/kv>` (\u00a75.1), `</c/a6>` and `</c/a7>` (\u00a75.2.2). \u00a75.1 says the\nYANG library SID 2351 becomes `kv` \"after encoding as specified in Section 2.2\" \u2014 but \u00a72.2\nonly says that SIDs are numeric identifiers. Grepping the source for `base64`,\n`percent-encod` or `path segment` returns nothing.\n\nThis is load-bearing for interop, not cosmetic: a `core.c.dn` discovery response carries no\nSID attribute, so a client has to decode `a6` back to 1722 to learn which data node a link\nrefers to.\n\n## Why this misleads rather than merely slowing an implementer down\n\nThe scheme is a **positional base-64 numeral** \u2014 the SID's binary value cut into 6-bit digits\n\u2014 *not* base 64 applied to an octet string. Both natural readings of \"base64 the SID\" give a\ndifferent, wrong answer:\n\n| Reading | SID 2351 gives | |\n|---|---|---|\n| Positional base-64 numeral (what the draft's examples use) | `kv` | \u2705 |\n| base64url of the raw bytes `0x092f` | `CS8` | \u274c |\n| base64url of the CBOR encoding `0x19092f` | `GQkv` | \u274c |\n\nThe positional reading reproduces all three examples in the draft and round-trips:\n`kv`\u21922351, `a6`\u21921722, `a7`\u21921723.\n\nNote that `GQkv` ends in `kv`, so a reader who tries the CBOR variant gets something that\nlooks tantalisingly close and is still wrong.\n\n## Second gap: the alphabet is not pinned down by any example\n\nThe digit values appearing across all the draft's examples are 26, 36, 47, 58 and 59 \u2014 all\nbelow 62. Since base 64 and base 64url differ only at digits 62 and 63 (`+`/`/` versus\n`-`/`_`), **no example in the document distinguishes them.**\n\nThe new text states base 64url explicitly. `/` inside a path segment would be fatal, and\n`k.rb` in the repo root already uses `Base64.urlsafe_encode64(..., padding: false)`, so this\nmatches the evidenced intent.\n\n## The change\n\nOne new subsection, `2.2.1 SIDs in URIs`. 19 lines added, nothing removed, no example\ntouched.\n\nIt is deliberately added as a *child* of \u00a72.2, so \u00a75.1's existing \"as specified in\nSection 2.2\" cross-reference starts resolving to text that actually specifies the encoding \u2014\nwith zero change to \u00a75.1.\n\nSide effect: RFC 4648 becomes an actually-used normative reference. Today it is normative but\ncited exactly once, in Security Considerations, and never where an encoding is defined.\n\n## Open question for review\n\nThe text says leading zero digits `MUST NOT` be emitted, but deliberately says nothing about\nwhether a receiver has to reject them. Leaving receiver behaviour unstated is the smaller\nchange; if the WG prefers strictness, add \"a client MAY reject a representation containing\nleading zero digits.\"\n\n## Notes\n\n- Branched from `main` (`f9f19d9`), independent of #24 and #25. \u00a72.2 is untouched by both, so\n  this should not conflict with either in any merge order.\n- Builds clean with `kdrfc draft-ietf-core-comi.md` (aasvg on PATH), no new xml2rfc warnings,\n  both new `Section N of [RFC4648]` cross-references resolve.\n- `Instance-identifiers` renumbers 2.2.1 \u2192 2.2.2. It is not cross-referenced anywhere, so the\n  renumbering is inert.\n- This is one finding out of a broader review of the current text. The rest is being taken to\n  the co-authors separately rather than filed here.\n",
       "createdAt": "2026-07-25T11:26:58Z",
-      "updatedAt": "2026-12-11T13:42:58Z",
+      "updatedAt": "2026-12-16T10:09:02Z",
       "baseRepository": "core-wg/comi",
       "baseRefName": "main",
       "baseRefOid": "f9f19d9c19285fdc3d1ba30af628773033531ba7",
@@ -1173,6 +1173,13 @@
           "body": "Closing without merging, as decided at IETF 127 (https://datatracker.ietf.org/doc/minutes-127-core/): SIDs stay out of URIs.\n\n-23 removes what depended on the encoding: data node resources, the Data node Resource Discovery section, the `core.c.dn` registration, and RFC 4648. As Vojt\u011bch suggested above, everything regarding `core.c.dn` is gone. The YANG library is no longer a separate resource: its data is in the datastore, and a client FETCHes it like any other data node (Section \"YANG library\"); `rt=core.c.yl` is removed too. The CoAP Interface section says why SIDs are not in URIs.\n\nIf the WG wants SIDs in URIs later, this PR has the encoding (a positional base64url numeral, which is what `kv`/`a6` were).\n",
           "createdAt": "2026-12-11T13:42:57Z",
           "updatedAt": "2026-12-11T13:42:57Z"
+        },
+        {
+          "author": "vvilimek",
+          "authorAssociation": "CONTRIBUTOR",
+          "body": "Is it a good idea to add the full (constrained) YANG Library to full datastore operations like GET?\r\n\r\nSorry for my late reply.",
+          "createdAt": "2026-12-16T10:09:02Z",
+          "updatedAt": "2026-12-16T10:09:02Z"
         }
       ],
       "reviews": []
