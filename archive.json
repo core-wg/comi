@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-17T04:41:54.046773+00:00",
+  "timestamp": "2026-12-20T03:42:32.489476+00:00",
   "repo": "core-wg/comi",
   "labels": [
     {
@@ -159,9 +159,17 @@
       ],
       "body": "(Andy Bierman, <https://mailarchive.ietf.org/arch/msg/core/XLv4ZusZubBrJPC5aW7UqqeHrxw>)\r\n",
       "createdAt": "2024-03-04T19:18:55Z",
-      "updatedAt": "2024-03-04T19:18:55Z",
+      "updatedAt": "2026-12-17T14:43:22Z",
       "closedAt": null,
-      "comments": []
+      "comments": [
+        {
+          "author": "vvilimek",
+          "authorAssociation": "CONTRIBUTOR",
+          "body": "Nice-to-have solved by the referenced commit. See for example section `no-input-example`\n\nReady to be closed\n\nhttps://github.com/core-wg/comi/blob/d6b2adb3ae205a0dd7d0509f148fc6b3f2fe1262/draft-ietf-core-comi.md?plain=1#L1124-L1180",
+          "createdAt": "2026-12-17T14:43:21Z",
+          "updatedAt": "2026-12-17T14:43:21Z"
+        }
+      ]
     },
     {
       "number": 19,
@@ -175,15 +183,22 @@
       "labels": [],
       "body": "From [ML email sent by PABLO HERNANDEZ GALINDO](https://mailarchive.ietf.org/arch/msg/core/l7JezHjsKZaEsT0qt2LZIldBw-E/)\n\n> Consistency in SID Examples While studying the draft, I found it somewhat difficult to follow the examples because the SIDs and data models change between different sections without a clear continuity. As an implementer, it would greatly improve readability if the document followed a cohesive sequence, using the same SIDs (e.g., from a single, consistent YANG module) to demonstrate GET, FETCH, iPATCH, etc., throughout the text.",
       "createdAt": "2026-04-28T13:02:24Z",
-      "updatedAt": "2026-10-15T20:57:35Z",
+      "updatedAt": "2026-12-17T14:40:18Z",
       "closedAt": null,
       "comments": [
         {
           "author": "apelov",
-          "authorAssociation": "NONE",
+          "authorAssociation": "CONTRIBUTOR",
           "body": "I hope the proposed Annex clarifies the question.",
           "createdAt": "2026-10-15T20:57:35Z",
           "updatedAt": "2026-10-15T20:57:35Z"
+        },
+        {
+          "author": "vvilimek",
+          "authorAssociation": "CONTRIBUTOR",
+          "body": "I agree we can consider the issue solved by your recent work on the document. The usage of SID is consistent and well documented now.\n\nReady to be closed",
+          "createdAt": "2026-12-17T14:40:18Z",
+          "updatedAt": "2026-12-17T14:40:18Z"
         }
       ]
     },
